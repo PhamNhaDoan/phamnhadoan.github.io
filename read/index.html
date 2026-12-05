@@ -1,35 +1,21 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-
-        <meta charset="UTF-8">
-    <title>Đọc online đam mỹ thụ sủng công</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="Tooplate">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-    <link rel="stylesheet href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/tooplate-style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đọc online - truyện đam mỹ sủng công, hstc, công khống)</title>
+    <!-- Font chữ tròn xinh xắn, dịu mắt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
-        @font-face {
-            font-family: 'FontAwesome', 'FontAwesomeCustom', sans-serif !important;
-            src: url('https://phamnhadoan.github.io/biatruyen/fonts/fontawesome.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-        }
-
         :root {
             --bg-page: #fdf8f4;
             --card-bg: #ffffff;
             --warm-brown: #6b5b52;
             --text-light: #8c7a70;
             --border-line: #f4ece4;
-
+            
             /* Tông màu nút & icon đơn sắc */
             --coral-text: #e06d53;
             --coral-bg: #fff1ed;
@@ -81,17 +67,17 @@
             padding: 10px 20px;
             border-radius: 20px;
             font-weight: 700;
-            font-size: 2rem;
-            font-family: 'FontAwesomeCustom', sans-serif;
+            font-size: 0.92rem;
+            font-family: 'Comfortaa', cursive;
             cursor: pointer;
             text-decoration: none;
             box-sizing: border-box;
-
+            
             border: 2px solid var(--coral-border);
             outline: 2px dotted #ffb3a0;
             outline-offset: -5px;
             box-shadow: 3px 3px 0px var(--coral-border);
-
+            
             transform: none !important;
             transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
         }
@@ -99,13 +85,13 @@
         .btn-create-main:hover, 
         .create-post-btn:hover {
             background-color: #ff9b85;
-            color: #e06d53 !important;
+            color: #ffffff !important;
             border-color: #e06d53;
             transform: none !important;
         }
 
         .heart-icon {
-            font-size: 1.8rem;
+            font-size: 0.9rem;
             line-height: 1;
         }
 
@@ -147,7 +133,7 @@
             padding: 9px 14px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.8rem;
+            font-size: 0.88rem;
             color: var(--warm-brown);
             background-color: var(--bg-page);
             border: 1.5px solid var(--border-line);
@@ -161,7 +147,7 @@
         }
 
         .dropdown-item .item-heart {
-            font-size: 1.8rem;
+            font-size: 0.8rem;
             color: var(--coral-text);
         }
 
@@ -176,8 +162,8 @@
         /* --- DÒNG ĐẾM TỔNG SỐ TRUYỆN --- */
         .total-stories-bar {
             text-align: center;
-            font-family: 'FontAwesomeCustom', sans-serif;
-            font-size: 1.7rem;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.95rem;
             font-weight: 700;
             color: var(--warm-brown);
             margin-bottom: 22px;
@@ -185,10 +171,10 @@
 
         .total-stories-bar span {
             color: var(--coral-text);
-            font-size: 1.7rem;
+            font-size: 1.05rem;
         }
 
-- {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -196,7 +182,7 @@
 
         body {
             background-color: var(--bg-page);
-            font-family: 'FontAwesomeCustom', sans-serif;
+            font-family: 'Nunito', sans-serif;
             color: var(--warm-brown);
             min-height: 100vh;
             display: flex;
@@ -213,7 +199,7 @@
                 linear-gradient(0deg, rgba(255, 230, 195, 0.55) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 230, 195, 0.55) 1px, transparent 1px);
             background-size: 16px 16px;
-
+            
             width: 100%;
             max-width: 480px;
             border-radius: 28px;
@@ -228,8 +214,8 @@
             display: inline-block;
             background: #ffe5d9;
             color: var(--coral-text);
-            font-family: 'FontAwesomeCustom', sans-serif;
-            font-size: 1.8rem;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.8rem;
             font-weight: 700;
             padding: 5px 16px;
             border-radius: 20px;
@@ -237,15 +223,15 @@
         }
 
         h1 {
-            font-family: 'FontAwesomeCustom', sans-serif;
+            font-family: 'Comfortaa', cursive;
             font-weight: 700;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             color: var(--warm-brown);
             margin-bottom: 8px;
         }
 
         p.subtitle {
-            font-size: 1.7rem;
+            font-size: 0.95rem;
             color: var(--text-light);
             margin-bottom: 30px;
         }
@@ -264,7 +250,7 @@
             padding: 16px 22px;
             border-radius: 20px;
             font-weight: 700;
-            font-size: 1.7rem;
+            font-size: 1rem;
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
@@ -272,7 +258,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.7rem;
+            font-size: 1.05rem;
             line-height: 1;
         }
 
@@ -324,7 +310,7 @@
 
         footer {
             margin-top: 32px;
-            font-size: 1.7rem;
+            font-size: 0.82rem;
             color: var(--text-light);
             border-top: 1px dashed #f0e2d8;
             padding-top: 18px;
@@ -337,8 +323,8 @@
         }
 
         .updates-title {
-            font-family: 'FontAwesomeCustom', sans-serif;
-            font-size: 1.7rem;
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.25rem;
             color: var(--warm-brown);
             margin-bottom: 20px;
             text-align: center;
@@ -362,7 +348,7 @@
             outline: 2px dotted #f0e2d8;
             outline-offset: -8px;
             display: grid;
-            grid-template-columns: 190px 1fr;
+            grid-template-columns: 120px 1fr;
             gap: 18px;
             align-items: start;
         }
@@ -375,7 +361,7 @@
 
         .cover-wrapper {
             width: 100%;
-            height: 250px;
+            height: 160px;
             border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--border-line);
@@ -394,22 +380,21 @@
             gap: 6px;
         }
 
-      .story-name {
-    font-family: 'FontAwesomeCustom', sans-serif;
-    font-size: 1.8rem;
-    color: var(--coral-text);
-    font-weight: 700;
-    letter-spacing: normal; /* <-- Thêm đúng dòng này */
-}
+        .story-name {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.15rem;
+            color: var(--coral-text);
+            font-weight: 700;
+        }
 
         .story-author {
-            font-size: 1.8rem;
+            font-size: 0.88rem;
             color: var(--blue-text);
             font-weight: 700;
         }
 
         .story-note {
-            font-size: 1.7rem;
+            font-size: 0.88rem;
             color: var(--text-light);
             background: var(--amber-bg);
             border-left: 3px solid var(--amber-border);
@@ -429,7 +414,7 @@
             padding: 7px 16px;
             border-radius: 14px;
             font-weight: 700;
-            font-size: 1.7rem;
+            font-size: 0.88rem;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -454,9 +439,9 @@
             height: 38px;
             padding: 0 12px;
             border-radius: 14px;
-            font-family: 'FontAwesomeCustom', sans-serif;
+            font-family: 'Comfortaa', cursive;
             font-weight: 700;
-            font-size: 1.7rem;
+            font-size: 0.9rem;
             cursor: pointer;
             background-color: var(--card-bg);
             color: var(--warm-brown);
@@ -473,7 +458,7 @@
 
         .page-btn.active {
             background-color: var(--coral-text);
-            color: #e06d53;
+            color: #ffffff;
             border-color: var(--coral-text);
             box-shadow: 2px 2px 0px var(--coral-border);
         }
@@ -493,7 +478,7 @@
 
     <!-- KHO TRUYỆN MỚI CẬP NHẬT -->
     <section class="updates-container">
-
+        
         <!-- Khối chứa 2 nút dàn hàng ngang -->
         <div class="action-buttons-group">
             <!-- Nút 1: Menu Dropdown Tạo truyện mới -->
@@ -543,7 +528,7 @@
 
         <div id="story-list">
 
-        <article class="story-card">
+                <article class="story-card">
             <div class="cover-wrapper">
                 <img src="https://sigende.io.vn/image/img_1796468120_7965_0.jpg" alt="Bìa truyện" class="cover-img">
             </div>
@@ -571,7 +556,7 @@ Còn chưa kết hôn, có môi cẩu hợp</div>
                 <a href="https://chucongconvert.byethost10.com/read/hau-phu-sm.html" class="read-now-btn" target="_blank" rel="noopener">Đọc truyện ngay →</a>
             </div>
         </article>
-
+                
         <article class="story-card">
             <div class="cover-wrapper">
                 <img src="https://sigende.io.vn/image/img_1795253154_7503_0.png" alt="Bìa truyện" class="cover-img">
@@ -621,7 +606,7 @@ cao H, DS, điệu giáo, chủ công, tổng công</div>
                     <a href="https://truyensc.vercel.app/hoan-nghenh-nghe-dai-hoa-bien-quy.html" class="read-now-btn" target="_blank" rel="noopener">Đọc truyện ngay →</a>
                 </div>
         </article>
-
+            
         <article class="story-card">
             <div class="cover-wrapper">
                 <img src="https://sigende.io.vn/image/img_1795085558_3820_0.png" alt="Bìa truyện" class="cover-img">
@@ -1061,6 +1046,20 @@ Thư sinh hiểu lễ nghĩa, ôn nhu săn sóc, tiểu thư công kích x Trung
 
         <article class="story-card">
             <div class="cover-wrapper">
+                <img src="https://chucongconvert.gt.tc/image/img_1790951569_5846_0.png" alt="Bìa truyện" class="cover-img">
+            </div>
+            <div class="story-info">
+                <h3 class="story-name">Yêu thương bên trên</h3>
+                <div class="story-author">Tác giả: Nam Phong Tri Nguyệt</div>
+                <div class="story-note">Độ dài: 58 chương hoàn
+Cổ đại, thái tử công x đế vương thụ.
+Thụ sủng công thụ sủng công thụ sủng công. Chuyện quan trọng nói ba lần, đây là tác phẩm tự sản xuất, mũi tên đơn siêu to khổng lồ, công phải đến rất lâu về sau mới đáp lại mũi tên, thụ có dục chiếm hữu cực kỳ cực kỳ cực kỳ mạnh.</div>
+                <a href="https://chucongconvert.byethost10.com/read/yeu-thuong-ben-tren.html" class="read-now-btn" target="_blank" rel="noopener">Đọc truyện ngay →</a>
+            </div>
+        </article>
+
+        <article class="story-card">
+            <div class="cover-wrapper">
                 <img src="https://chucongconvert.gt.tc/image/img_1790675088_1388_0.jpg" alt="Bìa truyện" class="cover-img">
             </div>
             <div class="story-info">
@@ -1468,7 +1467,7 @@ một câu nói giới thiệu tóm tắt: ** kiều thê công X sủng thê th
     </script>
 </body>
   <!-- Khung đếm Online & Tổng lượt ghé thăm (Căn giữa) -->
-<div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; margin: 20px auto; text-align: center; font-size: 1.5rem; font-weight: 700; color: #4f6d7a;">
+<div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; width: 100%; margin: 20px auto; text-align: center; font-size: 0.9rem; font-weight: 700; color: #4f6d7a;">
     <span>Đang online:</span>
     <img src="https://whos.amung.us/widget/chucongconvert.png" alt="Đang online" style="height: 18px; display: inline-block;" />
     <span style="margin: 0 6px;">|</span>
