@@ -2189,7 +2189,7 @@
                             <strong>Tác giả:</strong> ${item.tacGia || '-'}<br>
                             <strong>Nhà edit:</strong> ${item.nhaEdit || '-'}
                         </div>
-                        <div class="review-text">${item.review || 'Chưa có bài cảm nhận...'}</div>
+                        <div class="review-text" style="position: relative; max-height: 185px; overflow: hidden; margin-bottom: 20px;">${item.review || 'Chưa có bài cảm nhận...'}<a href="${item.linkDoc || '#'}" target="_blank" rel="noopener" style="position: absolute; bottom: 0; right: 0; background: linear-gradient(90deg, transparent, #fafafa 22%); padding: 0 14px 10px 30px; color: #C5A059; font-weight: 700; text-decoration: none;">... xem thêm</a></div>
                         <a href="${item.linkDoc || '#'}" target="_blank" rel="noopener" class="btn-read">Đọc Ngay</a>
                     </div>
                 </article>
