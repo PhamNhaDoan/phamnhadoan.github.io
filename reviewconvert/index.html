@@ -1,194 +1,295 @@
-<html lang="vi"><head>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Đam Mỹ Convert</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Review Đam Mỹ Convert - ChuCongConvert</title>
+
+    <!-- Font chữ chuẩn phong cách Template Artist của trang 2 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Các file CSS từ bộ thư mục của bà (up kèm folder css, js, fonts vào cùng cấp) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/tooplate-style.css">
+
     <style>
         :root {
-            --bg-color: #fbf9f5; /* Màu kem */
-            --text-color: #2c2c2c; /* Đen xám */
-            --primary-color: #c05c3e; /* Cam đất */
-            --accent-green: #4a5d4e; /* Xanh rêu */
-            --border-color: #d1c7bd; /* Xám ấm */
-            --card-bg: #ffffff;
+            --artist-dark: #2b2b2b;
+            --artist-gray: #777777;
+            --artist-light-bg: #f9f9f9;
+            --artist-gold: #C5A059;
+            --artist-border: #eeeeee;
+            --artist-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+            --artist-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.14);
         }
 
         body {
-            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #ffffff;
+            color: var(--artist-dark);
+            line-height: 1.7;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        h1, h2, h3, h4, .artist-font {
+            font-family: 'Montserrat', sans-serif;
         }
 
-        header {
+        /* HEADER PHONG CÁCH ARTIST TRANG 2 */
+        .artist-header-section {
+            background-color: var(--artist-light-bg);
+            padding: 70px 20px 60px;
             text-align: center;
+            border-bottom: 1px solid var(--artist-border);
             margin-bottom: 50px;
-            border-bottom: 2px dashed var(--primary-color);
-            padding-bottom: 20px;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            color: var(--accent-green);
-            margin: 0 0 10px 0;
-            font-weight: normal;
-        }
-
-        header p {
-            font-style: italic;
-            color: #7a7a7a;
-            margin: 0;
-        }
-
-        /* Danh sách bài viết */
-        #reviews-list {
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-
-  /* Khung bài post */
-        .post-card {
-            background: var(--card-bg);
-            border: 2px solid var(--border-color); /* Đường viền nét liền (solid) ở ngoài */
-            outline: 2px dotted var(--border-color); /* Đường viền nét đứt (dotted) ở trong, sát viền ngoài */
-            outline-offset: -6px; /* Đẩy đường nét đứt lùi vào trong một tí */
-            border-radius: 16px; /* Bo tròn 4 góc */
-            padding: 30px;
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            gap: 30px;
-            /* Đổ bóng nhẹ, rõ nét và ít bị nhòe (blur) giúp khung nổi nhẹ lên */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08); 
             position: relative;
         }
 
-        @media (max-width: 600px) {
+        .artist-header-section h3 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--artist-gray);
+            margin-bottom: 12px;
+        }
+
+        .artist-header-section h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--artist-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+
+        .artist-header-section p {
+            color: var(--artist-gray);
+            font-size: 15px;
+            font-style: italic;
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+
+        .artist-btn {
+            display: inline-block;
+            background-color: var(--artist-dark);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 4px;
+            border: 2px solid var(--artist-dark);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease !important;
+            cursor: pointer;
+        }
+
+        .artist-btn:hover {
+            background-color: var(--artist-gold) !important;
+            border-color: var(--artist-gold) !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(197, 160, 89, 0.25);
+        }
+
+        /* KHUNG CHỨA DANH SÁCH REVIEW (GIỮ NGUYÊN BỐ CỤC DỌC CỦA TRANG 1) */
+        .review-catalog-container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        #reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* THẺ BÀI REVIEW (GIỮ NGUYÊN LAYOUT 2 CỘT: BÌA TRÁI - THÔNG TIN PHẢI) */
+        .post-card {
+            background-color: #ffffff;
+            border: 1px solid var(--artist-border);
+            border-radius: 6px;
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 28px;
+            box-shadow: var(--artist-shadow);
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .post-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--artist-shadow-hover);
+            border-color: #dcdcdc;
+        }
+
+        @media (max-width: 650px) {
             .post-card {
                 grid-template-columns: 1fr;
             }
+            .artist-header-section h1 {
+                font-size: 26px;
+            }
         }
 
-        /* Khung ảnh bìa */
+        /* KHUNG ẢNH BÌA */
         .book-cover-wrapper {
-            border: 1px dotted var(--primary-color);
-            padding: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-color);
+            width: 100%;
+            border-radius: 4px;
+            background: #f4f4f4;
+            overflow: hidden;
             height: fit-content;
+            border: 1px solid #eeeeee;
         }
 
         .book-cover {
             width: 100%;
             height: auto;
-            max-height: 280px;
+            max-height: 285px;
             object-fit: cover;
             display: block;
+            transition: transform 0.5s ease;
         }
 
-        /* Thông tin chi tiết */
+        .post-card:hover .book-cover {
+            transform: scale(1.05);
+        }
+
+        /* THÔNG TIN CHI TIẾT */
         .book-info {
             display: flex;
             flex-direction: column;
         }
 
         .book-title {
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            margin: 0 0 10px 0;
-            font-weight: normal;
-            line-height: 1.2;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px !important;
+            color: var(--artist-dark);
+            margin: 0 0 12px 0;
+            font-weight: 700;
+            line-height: 1.35 !important;
+            transition: color 0.25s ease !important;
+        }
+
+        .post-card:hover .book-title {
+            color: var(--artist-gold) !important;
         }
 
         .meta-group {
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 15px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            border-bottom: 1px solid var(--artist-border);
+            padding-bottom: 14px;
+            color: var(--artist-gray);
         }
 
         .meta-item {
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .meta-label {
-            font-weight: bold;
-            color: var(--accent-green);
-        }
-        /* Trang trí nổi bật cho tên người review */
-        .reviewer-name {
-            font-weight: bold;
-            color: var(--accent-green);
-            background-color: #eef2ee; /* Nền xanh rêu nhạt tạo điểm nhấn */
-            padding: 3px 10px;
-            border-radius: 12px; /* Bo tròn viền tag */
-            border: 1px dashed var(--accent-green); /* Viền nét đứt nhẹ nhàng nghệ thuật */
-            display: inline-block;
-            margin-left: 5px;
-            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--artist-dark);
+            text-transform: uppercase;
             letter-spacing: 0.5px;
+            margin-right: 4px;
+        }
+
+        /* Tag tên người review chuẩn phong cách tag trang 2 */
+        .reviewer-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #444444;
+            background-color: #f2f2f2;
+            padding: 4px 12px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 13px;
+            letter-spacing: 0.3px;
         }
 
         .book-link {
-            color: var(--primary-color);
+            color: var(--artist-dark);
+            font-weight: 600;
             text-decoration: none;
-            border-bottom: 1px solid var(--primary-color);
+            border-bottom: 1.5px solid var(--artist-gold);
+            transition: all 0.25s ease;
         }
 
         .book-link:hover {
-            color: var(--accent-green);
-            border-bottom-color: var(--accent-green);
+            color: var(--artist-gold);
+            border-bottom-color: var(--artist-dark);
         }
 
+        /* Khung Ghi chú chuẩn phong cách .book-summary trang 2 */
         .note-box {
-            font-style: italic;
-            color: #666;
-            background: #f5f1eb;
-            padding: 10px 15px;
-            border-left: 3px solid var(--accent-green);
-            margin-bottom: 15px;
-            font-size: 0.9rem;
+            background: #fafafa;
+            border-left: 3px solid var(--artist-dark);
+            padding: 12px 15px;
+            font-size: 15px;
+            color: #555555;
+            margin-bottom: 14px;
+            line-height: 1.65;
         }
 
-        /* Phần Review ẩn hiện */
+        .note-box strong {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--artist-dark);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* NÚT ĐỌC BÀI REVIEW CHI TIẾT (PHONG CÁCH .read-btn TRANG 2) */
         .review-details {
-            margin-top: 15px;
+            margin-top: 4px;
         }
 
         .review-summary {
             cursor: pointer;
             list-style: none;
-            display: inline-flex; /* Chuyển thành dạng nút nhỏ gọn */
+            display: inline-flex;
             align-items: center;
             justify-content: space-between;
-            font-weight: bold;
-            color: #ffffff; /* Chữ trắng */
-            background-color: var(--accent-green); /* Nền xanh rêu sang trọng */
-            padding: 10px 24px; /* Tạo khoảng cách đệm cho nút */
-            border-radius: 25px; /* Bo tròn hoàn hảo */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff !important;
+            background-color: var(--artist-dark);
+            padding: 10px 22px !important;
+            border-radius: 4px;
+            border: 1.5px solid var(--artist-dark);
             user-select: none;
-            transition: all 0.3s ease; /* Hiệu ứng mượt mà */
-            font-size: 0.9rem;
-            margin-top: 15px;
-            border: 1px solid transparent;
+            transition: all 0.25s ease !important;
             gap: 10px;
         }
 
-        /* Hiệu ứng khi rê chuột vào nút */
         .review-summary:hover {
-            background-color: var(--primary-color); /* Đổi sang màu cam đất */
-            transform: translateY(-2px); /* Nút nhấc nhẹ lên tạo chiều sâu */
-            box-shadow: 0 4px 12px rgba(192, 92, 62, 0.2); /* Đổ bóng nhẹ mượt mà */
+            background-color: var(--artist-gold) !important;
+            border-color: var(--artist-gold) !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
         }
 
         .review-summary::-webkit-details-marker {
@@ -197,9 +298,9 @@
 
         .review-summary::after {
             content: "↓";
-            font-size: 1rem;
+            font-size: 14px;
             transition: transform 0.3s ease;
-            color: #ffffff; /* Mũi tên màu trắng */
+            color: #ffffff;
         }
 
         .review-details[open] .review-summary::after {
@@ -207,546 +308,759 @@
         }
 
         .review-content {
-            padding-top: 15px;
+            margin-top: 16px;
+            padding-top: 16px;
             white-space: pre-line;
-            border-top: 1px dotted var(--border-color);
-            color: var(--text-color);
+            border-top: 1px solid var(--artist-border);
+            color: var(--artist-dark);
+            font-size: 15.5px;
+            line-height: 1.75;
             text-align: justify;
+        }
+
+        /* THANH PHÂN TRANG (PAGINATION) ĐỒNG BỘ PHONG CÁCH TRANG 2 */
+        .cc-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid var(--artist-border);
+        }
+
+        .cc-page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--artist-dark);
+            background-color: #ffffff;
+            border: 1.5px solid #dcdcdc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cc-page-btn:hover:not(:disabled):not(.active) {
+            border-color: var(--artist-gold);
+            color: var(--artist-gold);
+            transform: translateY(-2px);
+        }
+
+        .cc-page-btn.active {
+            background-color: var(--artist-dark);
+            border-color: var(--artist-dark);
+            color: #ffffff;
+        }
+
+        .cc-page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .cc-page-dots {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--artist-gray);
+            padding: 0 6px;
+            user-select: none;
+        }
+
+        /* FOOTER ĐỒNG BỘ TRANG 2 */
+        footer#footer {
+            margin-top: 70px;
+            background-color: var(--artist-light-bg);
+            border-top: 1px solid var(--artist-border);
+            padding: 50px 0 35px;
+            color: var(--artist-gray);
+        }
+
+        footer#footer h4 {
+            color: var(--artist-dark);
+            font-weight: 700;
+            font-size: 19px !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        footer#footer p, footer#footer a {
+            font-size: 16px !important;
+        }
+
+        footer#footer .dash-line {
+            border-top: 1px solid #e2e2e2;
+            margin: 30px 0 20px;
         }
     </style>
 </head>
-<body>
+<body data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
 
+<!-- PRE LOADER từ giao diện 2 -->
+<div class="preloader">
+     <div class="spinner">
+          <span class="spinner-rotate"></span>
+     </div>
+</div>
+
+<!-- HEADER SECTION (Giao diện 2 + Nút Đăng bài RV mới của 1) -->
+<header class="artist-header-section parallax-section">
     <div class="container">
-        <header>
-            <h1>Review Đam Mỹ Convert</h1>
-            <p>Nơi lưu giữ những cảm nhận và đánh giá cá nhân của các reviewer khác nhau, hỗ sủng thiên công, sủng công, công khống</p>
-            <div style="text-align: center; margin-top: 15px;">
-        <a href="https://phamnhadoan.github.io/reviewconvert/index2.html" target="_blank" class="create-post-btn">
-            Đăng bài RV mới
-        </a>
+        <h3 class="wow fadeInUp" data-wow-delay="0.2s">CHUCONGCONVERT</h3>
+        <h1 class="wow fadeInUp" data-wow-delay="0.4s">Review Đam Mỹ Convert</h1>
+        <p class="wow fadeInUp" data-wow-delay="0.6s">Nơi lưu giữ những cảm nhận và đánh giá cá nhân của các reviewer khác nhau, hỗ sủng thiên công, sủng công, công khống</p>
+        
+        <div class="wow fadeInUp" data-wow-delay="0.8s">
+            <a href="https://phamnhadoan.github.io/reviewconvert/index2.html" target="_blank" class="artist-btn">
+                <i class="fa fa-plus"></i> Đăng bài RV mới
+            </a>
+        </div>
     </div>
-        </header>
+</header>
 
-        <main id="reviews-list">
+<!-- DANH SÁCH BÀI REVIEW (GIỮ NGUYÊN BỐ CỤC CÁC Ô TRUYỆN CỦA 1) -->
+<div class="review-catalog-container">
+    <main id="reviews-list">
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797087991_4224_0.jpg" alt="Bìa truyện" class="book-cover">
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797087991_4224_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Ta trêu chọc nhân thê chết rồi đã biến thành nam quỷ</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Hóa Ốc Thôn</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/onebook.php?novelid=7736820" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-                <div class="book-info">
-                    <h2 class="book-title">Ta trêu chọc nhân thê chết rồi đã biến thành nam quỷ</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Hóa Ốc Thôn</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/onebook.php?novelid=7736820" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+
+                <div class="note-box"><strong>Ghi chú:</strong> Tấn Giang. Chủ công, linh dị thần quái kinh dị đô thị hiện đại </div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Công bản chất là một tên tra nam chính hiệu, ích kỷ, tình cảm tràn lan, ban đầu là trai thẳng và chỉ có ý định trêu ghẹo "vợ nhà người ta" cho vui trong 2 tháng bị đày tới thành phố nhỏ. Trong khi đó, "người vợ" hàng xóm (An Xiển Tục - thực chất là nam giả nữ, tâm lý vặn vẹo bệnh kiều) lại si mê, lụy công điên cuồng ngay từ cái nhìn đầu tiên, lén lút nhìn trộm, rình rập, tự huyễn hoặc và sẵn sàng dâng hiến tất cả.<br>Công nhát gan, chỉ giỏi mồm mép chứ sức lực yếu xìu bị thụ bệnh kiều âm u bám dính lấy. Sau này thụ chết hóa thành lệ quỷ nam đầy oán niệm, công chỉ biết vừa khóc lóc vừa run rẩy chịu trận dưới thân thụ, càng chạy trốn càng không thoát được.<br>Ngoài thụ chính ra, chồng danh nghĩa của thụ (Ngụy Sâm) và bạn thân của công (Triệu Thần San) cũng đều nảy sinh tình cảm dục vọng sâu đậm với Lâm Tây Lâm.<br>Sau khi thụ chết biến thành quỷ quay lại tìm công, công bị thụ ép dưới thân đòi hỏi :)))
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Tấn Giang. Chủ công, linh dị thần quái kinh dị đô thị hiện đại </div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Công bản chất là một tên tra nam chính hiệu, ích kỷ, tình cảm tràn lan, ban đầu là trai thẳng và chỉ có ý định trêu ghẹo "vợ nhà người ta" cho vui trong 2 tháng bị đày tới thành phố nhỏ. Trong khi đó, "người vợ" hàng xóm (An Xiển Tục - thực chất là nam giả nữ, tâm lý vặn vẹo bệnh kiều) lại si mê, lụy công điên cuồng ngay từ cái nhìn đầu tiên, lén lút nhìn trộm, rình rập, tự huyễn hoặc và sẵn sàng dâng hiến tất cả.<br>Công nhát gan, chỉ giỏi mồm mép chứ sức lực yếu xìu bị thụ bệnh kiều âm u bám dính lấy. Sau này thụ chết hóa thành lệ quỷ nam đầy oán niệm, công chỉ biết vừa khóc lóc vừa run rẩy chịu trận dưới thân thụ, càng chạy trốn càng không thoát được.<br>Ngoài thụ chính ra, chồng danh nghĩa của thụ (Ngụy Sâm) và bạn thân của công (Triệu Thần San) cũng đều nảy sinh tình cảm dục vọng sâu đậm với Lâm Tây Lâm.<br>Sau khi thụ chết biến thành quỷ quay lại tìm công, công bị thụ ép dưới thân đòi hỏi :)))
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797077190_2319_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Tần Bí</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Dĩ Lão Thực Lão Sư</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/oneauthor.php?authorid=6321568" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797077190_2319_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Tần Bí</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Dĩ Lão Thực Lão Sư</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/oneauthor.php?authorid=6321568" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Tấn Giang, máu tró, cẩu huyết cưỡng chế ái, bệnh kiều cường thụ x nhu nhược nhát gan công</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Cưỡng chế ái, bệnh kiều cường thụ x nhu nhược nhát gan công, công không yêu thụ mà thụ yêu công đến mức mất nhân tính<br> <br>Thụ cường thế biến thái, bệnh kiều, yêu công điên cuồng và cưỡng chế, còn Công (Tần Bí) nhu nhược, nhát gan, hoàn toàn ko yêu Thụ thậm chí hận và sợ Thụ.   Thụ lụy và si tình đến mức bệnh hoạn. Thụ là thiếu gia nhà giàu ngông cuồng, vừa chuyển vào lớp chọn đã phải lòng Tần Bí công, tự nguyện từ bỏ lối sống ăn chơi để thuê gia sư cày ngày cày đêm thi đỗ đại học  cùng công. Suốt 8 năm yêu nhau, thụ luôn ở thế chủ động theo đuổi, tự học nấu ăn, chăm sóc từng miếng ăn giấc ngủ, chiều chuộng và nhẫn nhịn việc công giấu giếm mối quan hệ như tình nhân trong bóng tối.<br><br>Công không hề yêu thụ, hoàn toàn bị động và sợ hãi, Tần Bí tính cách nhu nhược, nhát gan, chỉ đồng ý quen thụ vì bị ép buộc và cám dỗ bởi suất tuyển thẳng đại học. Suốt 8 năm công chưa từng thật lòng yêu thụ, luôn trốn tránh việc công khai, định chia tay và lén đi xem mắt theo lời mẹ. Khi biết công có ý định chia tay và bố mẹ công phản đối gay gắt mối quan hệ đồng tính, thụ đã gây ra tai nạn xe hơi khiến bố mẹ công qua đời để công không còn người thân nào khác ngoài mình. Sau biến cố, công suy sụp, từng định dùng dao gấp đồng quy vu tận với thụ nhưng vì bản tính quá yếu đuối nên không thành. Dù thụ bị mẹ đưa ra nước ngoài điều trị tâm lý, cuối truyện thụ vẫn quay về, dùng giấy đăng ký kết hôn ở nước ngoài và vũ lực ép công phải quay lại sống chung với mình.  cam tề nha
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Tấn Giang, máu tró, cẩu huyết cưỡng chế ái, bệnh kiều cường thụ x nhu nhược nhát gan công</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Cưỡng chế ái, bệnh kiều cường thụ x nhu nhược nhát gan công, công không yêu thụ mà thụ yêu công đến mức mất nhân tính<br> <br>Thụ cường thế biến thái, bệnh kiều, yêu công điên cuồng và cưỡng chế, còn Công (Tần Bí) nhu nhược, nhát gan, hoàn toàn ko yêu Thụ thậm chí hận và sợ Thụ.   Thụ lụy và si tình đến mức bệnh hoạn. Thụ là thiếu gia nhà giàu ngông cuồng, vừa chuyển vào lớp chọn đã phải lòng Tần Bí công, tự nguyện từ bỏ lối sống ăn chơi để thuê gia sư cày ngày cày đêm thi đỗ đại học  cùng công. Suốt 8 năm yêu nhau, thụ luôn ở thế chủ động theo đuổi, tự học nấu ăn, chăm sóc từng miếng ăn giấc ngủ, chiều chuộng và nhẫn nhịn việc công giấu giếm mối quan hệ như tình nhân trong bóng tối.<br><br>Công không hề yêu thụ, hoàn toàn bị động và sợ hãi, Tần Bí tính cách nhu nhược, nhát gan, chỉ đồng ý quen thụ vì bị ép buộc và cám dỗ bởi suất tuyển thẳng đại học. Suốt 8 năm công chưa từng thật lòng yêu thụ, luôn trốn tránh việc công khai, định chia tay và lén đi xem mắt theo lời mẹ. Khi biết công có ý định chia tay và bố mẹ công phản đối gay gắt mối quan hệ đồng tính, thụ đã gây ra tai nạn xe hơi khiến bố mẹ công qua đời để công không còn người thân nào khác ngoài mình. Sau biến cố, công suy sụp, từng định dùng dao gấp đồng quy vu tận với thụ nhưng vì bản tính quá yếu đuối nên không thành. Dù thụ bị mẹ đưa ra nước ngoài điều trị tâm lý, cuối truyện thụ vẫn quay về, dùng giấy đăng ký kết hôn ở nước ngoài và vũ lực ép công phải quay lại sống chung với mình.  cam tề nha
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797076548_1474_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Chí Thành (thành tâm thành ý)</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Khảo Thí Tái Kiến Ba</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-646194.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797076548_1474_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Chí Thành (thành tâm thành ý)</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Khảo Thí Tái Kiến Ba</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-646194.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Trường Bội. Thụ truy công, tuyển tú, trùng sinh, giới giải trí</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Truyện viết chắc tay, tuyến sự nghiệp show tuyển tú Tinh Động Tương Lai cực cuốn, tương tác giữa công với hội bạn bè thực tập sinh và các tiền bối rất ấm áp, hài hước và cảm động. Không máu chó tra tiện :))<br>Thụ tổng tài đế chế giải trí là kiểu cố chấp, si tình, thủ thân như ngọc suốt 23 năm. Năm 12 tuổi gặp công ở sảnh công ty, hôm sau công qua đời vì tai nạn xe hơi. Suốt 23 năm sau đó, thụ lớn lên trở thành đỉnh lưu rồi ông trùm giải trí, dành cả thanh xuân và sự nghiệp chỉ để quảng bá âm nhạc của công hàng năm tự bỏ tiền túi tổ chức đêm nhạc kỷ niệm, lập giải thưởng tìm người hát lại nhạc của công để công không bao giờ bị lãng quên, thậm chí còn nuôi dưỡng mẹ ruột nghiện cờ bạc của công để công ở thế giới bên kia không phải vướng bận.<br>Cả đời thụ chưa từng yêu ai, tự ví mình như con chiên hiến tế cho đức tin mang tên Hứa Chí Thành (công), đến mức người ngoài đều gọi thụ là "kẻ điên vì Hứa Chí Thành".<br><br>Ban đầu chưa biết Hứa Tử Trừng chính là công, thụ đã bị thu hút bởi khí chất và giọng hát giống công nên âm thầm bảo vệ, giúp công dẹp sạch scandal và tống cổ đám đồng đội bắt nạt công khỏi giới giải trí. Sau khi phát hiện ra công trọng sinh, thụ mừng đến phát khóc, tự hạ thấp mình, luôn dè dặt sợ công rời đi lần nữa, công muốn làm gì thụ cũng chiều và hậu thuẫn hết mình.<br><br>Về công Chí Thành, kiếp trước công mất năm 26 tuổi, tính cách phóng khoáng, hào sảng, trọng tình nghĩa. Trọng sinh vào thực tập sinh 21 tuổi, công luôn giữ tâm thế của một tiền bối chín chắn, điềm tĩnh. Khi biết thụ đã hy sinh và si tình vì mình suốt 23 năm, công rất cảm động và trân trọng tấm chân tình đó nên mới chấp nhận ở bên cạnh để bù đắp và bầu bạn với thụ. Công dịu dàng, bình thản, bao dung như người lớn chiều trẻ nhỏ, chứ hông có như thủng sụ đâu nha.
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Trường Bội. Thụ truy công, tuyển tú, trùng sinh, giới giải trí</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Truyện viết chắc tay, tuyến sự nghiệp show tuyển tú Tinh Động Tương Lai cực cuốn, tương tác giữa công với hội bạn bè thực tập sinh và các tiền bối rất ấm áp, hài hước và cảm động. Không máu chó tra tiện :))<br>Thụ tổng tài đế chế giải trí là kiểu cố chấp, si tình, thủ thân như ngọc suốt 23 năm. Năm 12 tuổi gặp công ở sảnh công ty, hôm sau công qua đời vì tai nạn xe hơi. Suốt 23 năm sau đó, thụ lớn lên trở thành đỉnh lưu rồi ông trùm giải trí, dành cả thanh xuân và sự nghiệp chỉ để quảng bá âm nhạc của công hàng năm tự bỏ tiền túi tổ chức đêm nhạc kỷ niệm, lập giải thưởng tìm người hát lại nhạc của công để công không bao giờ bị lãng quên, thậm chí còn nuôi dưỡng mẹ ruột nghiện cờ bạc của công để công ở thế giới bên kia không phải vướng bận.<br>Cả đời thụ chưa từng yêu ai, tự ví mình như con chiên hiến tế cho đức tin mang tên Hứa Chí Thành (công), đến mức người ngoài đều gọi thụ là "kẻ điên vì Hứa Chí Thành".<br><br>Ban đầu chưa biết Hứa Tử Trừng chính là công, thụ đã bị thu hút bởi khí chất và giọng hát giống công nên âm thầm bảo vệ, giúp công dẹp sạch scandal và tống cổ đám đồng đội bắt nạt công khỏi giới giải trí. Sau khi phát hiện ra công trọng sinh, thụ mừng đến phát khóc, tự hạ thấp mình, luôn dè dặt sợ công rời đi lần nữa, công muốn làm gì thụ cũng chiều và hậu thuẫn hết mình.<br><br>Về công Chí Thành, kiếp trước công mất năm 26 tuổi, tính cách phóng khoáng, hào sảng, trọng tình nghĩa. Trọng sinh vào thực tập sinh 21 tuổi, công luôn giữ tâm thế của một tiền bối chín chắn, điềm tĩnh. Khi biết thụ đã hy sinh và si tình vì mình suốt 23 năm, công rất cảm động và trân trọng tấm chân tình đó nên mới chấp nhận ở bên cạnh để bù đắp và bầu bạn với thụ. Công dịu dàng, bình thản, bao dung như người lớn chiều trẻ nhỏ, chứ hông có như thủng sụ đâu nha.
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Trăng sáng hướng về ta</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Verdot</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/280147/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Trăng sáng hướng về ta</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Verdot</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/280147/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> , trung thiên, xong xuôi, HE, tiểu ngọt bánh, lính gác dẫn đường, gương vỡ lại lành, thụ sủng công. Tối tăm cực đoan cấp thấp lính gác công × si tình cường đại dẫn đường thụng</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        thụthái tử S cấp yêu công điên cuồng, sủng công vô điều kiện, tự hạ thấp mình để chiều công, còn công thì ích kỷ, tâm cơ, thực dụng, yêu mình hơn yêu thụ và luôn nắm đằng chuôi từ đầu đến cuối.<br>Công tính cách âm u, ích kỷ, công lợi và yêu bản thân nhất, ẻm vốn có khiếm khuyết tính cách nhỏ nhen, ghen tị, thích hư vinh. Ban đầu công đồng ý yêu thụ chỉ vì mạo nhận công lao cứu mạng của em trai và không muốn gia đình người cha bội bạc được hưởng vinh hoa từ thụ. Khi bên nhau, công thích kéo "vầng trăng sáng" của đế quốc xuống bùn, thích trêu chọc và làm thụ xấu hổ trước mặt mình.<br>Nma công ý trí lắm, tàn nhẫn và sẵn sàng buông tay năm lần bảy lượt đòi chia tay thụ lun. Lúc tưởng thụ phát hiện ra sự thật, công lập tức chặn số, nói những lời cực kỳ tàn nhẫn, xúc phạm thụ là hèn hạ mấc dại và đuổi thụ cút đi không chút lưu luyến.<br>Sau này khi nhận ra mình có tình cảm với thụ, công vẫn giữ nguyên bản chất ích kỷ, kiêu ngạo và thích khoe khoang. Khi thụ đề nghị cho cơ hội theo đuổi lại, công bắt thụ phải công khai theo đuổi rầm rộ để chọc tức đám lính gác cao cấp khác, còn mình thì tỏ vẻ chảnh chọe, bắt thụ dỗ dành mới chịu gật đầu. Thậm chí đến cuối truyện công vẫn thẳng thắn nghĩ rằng "mình vốn ích kỷ và hư vinh như vậy đấy, yêu mình thì phải chấp nhận hết. Tổ cha nó chứ sao ẻm dễ thương vậy :)))))<br><br>Thụ là Hoàng thái tử cao quý, dẫn đường cấp S mạnh nhất đế quốc, nhưng trước mặt công lại giống như một con cờ hó si tình, ngoan ngoãn nghe lời. Thụ chưa bao giờ yêu công vì ơn cứu mạng, nên dù biết công mạo nhận công lao và lừa dối mình, thụ vẫn yêu công không đổi chiều chuộng công bất chấp tôn nghiêm. Công thích gì thụ chiều nấy, từ việc mặc nguyên lễ phục hoàng gia để công làm, cho đến việc cắn răng chịu đựng những lần công vô cớ nổi giận, đòi chia tay hay nói lời cay độc. Mỗi lần công giận, thụ đều là người chủ động xuống nước xin lỗi trước <br>Khi công rơi vào trạng thái bạo động tinh thần, thụ bất chấp nguy hiểm tự mình khai thông tinh thần suốt 8 tiếng đồng hồ đến mức kiệt sức, lén dọn sạch dị vật trong thế giới tinh thần của công nhưng tuyệt đối không xem ký ức của công vì tôn trọng công. Đến khi biết quá khứ khổ cực của công, thụ không hề trách công lừa mình mà còn tự dằn vặt, khóc lóc tự trách bản thân đã không đủ tốt để công tin tưởng, thụ luôn bảo vệ và đặt công lên trên hết, lúc làm nhiệm vụ biết có phục kích, thụ cố tình đuổi công về trước để bảo vệ công an toàn, một mình ở lại đối đầu quân phản loạn. Lúc bị thương làm tinh thần lực bất ổn, thụ thà tự chịu đựng đau đớn 3-4 tháng chứ nhất quyết không chịu kết hợp tinh thần với công vì sợ công nghĩ mình lợi dụng công để trị thương<br><br>CP phụ <br>Truyện có 1 cặp phụ (dẫn đường công x lính gác thụ) xuất hiện thoáng qua và có riêng PNkể quá khứ. Cặp này cũng thụ lụy công truy phu hỏa táng tràng, thụ vì muốn tốt cho công nên cố tình nói lời tàn nhẫn đuổi công đi, sau đó hối hận lên thủ đô mặt dày cầu xin công tha thứ, ko cấn chỗ này thì đọc vô tư
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> , trung thiên, xong xuôi, HE, tiểu ngọt bánh, lính gác dẫn đường, gương vỡ lại lành, thụ sủng công. Tối tăm cực đoan cấp thấp lính gác công × si tình cường đại dẫn đường thụng</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            thụthái tử S cấp yêu công điên cuồng, sủng công vô điều kiện, tự hạ thấp mình để chiều công, còn công thì ích kỷ, tâm cơ, thực dụng, yêu mình hơn yêu thụ và luôn nắm đằng chuôi từ đầu đến cuối.<br>Công tính cách âm u, ích kỷ, công lợi và yêu bản thân nhất, ẻm vốn có khiếm khuyết tính cách nhỏ nhen, ghen tị, thích hư vinh. Ban đầu công đồng ý yêu thụ chỉ vì mạo nhận công lao cứu mạng của em trai và không muốn gia đình người cha bội bạc được hưởng vinh hoa từ thụ. Khi bên nhau, công thích kéo "vầng trăng sáng" của đế quốc xuống bùn, thích trêu chọc và làm thụ xấu hổ trước mặt mình.<br>Nma công ý trí lắm, tàn nhẫn và sẵn sàng buông tay năm lần bảy lượt đòi chia tay thụ lun. Lúc tưởng thụ phát hiện ra sự thật, công lập tức chặn số, nói những lời cực kỳ tàn nhẫn, xúc phạm thụ là hèn hạ mấc dại và đuổi thụ cút đi không chút lưu luyến.<br>Sau này khi nhận ra mình có tình cảm với thụ, công vẫn giữ nguyên bản chất ích kỷ, kiêu ngạo và thích khoe khoang. Khi thụ đề nghị cho cơ hội theo đuổi lại, công bắt thụ phải công khai theo đuổi rầm rộ để chọc tức đám lính gác cao cấp khác, còn mình thì tỏ vẻ chảnh chọe, bắt thụ dỗ dành mới chịu gật đầu. Thậm chí đến cuối truyện công vẫn thẳng thắn nghĩ rằng "mình vốn ích kỷ và hư vinh như vậy đấy, yêu mình thì phải chấp nhận hết. Tổ cha nó chứ sao ẻm dễ thương vậy :)))))<br><br>Thụ là Hoàng thái tử cao quý, dẫn đường cấp S mạnh nhất đế quốc, nhưng trước mặt công lại giống như một con cờ hó si tình, ngoan ngoãn nghe lời. Thụ chưa bao giờ yêu công vì ơn cứu mạng, nên dù biết công mạo nhận công lao và lừa dối mình, thụ vẫn yêu công không đổi chiều chuộng công bất chấp tôn nghiêm. Công thích gì thụ chiều nấy, từ việc mặc nguyên lễ phục hoàng gia để công làm, cho đến việc cắn răng chịu đựng những lần công vô cớ nổi giận, đòi chia tay hay nói lời cay độc. Mỗi lần công giận, thụ đều là người chủ động xuống nước xin lỗi trước <br>Khi công rơi vào trạng thái bạo động tinh thần, thụ bất chấp nguy hiểm tự mình khai thông tinh thần suốt 8 tiếng đồng hồ đến mức kiệt sức, lén dọn sạch dị vật trong thế giới tinh thần của công nhưng tuyệt đối không xem ký ức của công vì tôn trọng công. Đến khi biết quá khứ khổ cực của công, thụ không hề trách công lừa mình mà còn tự dằn vặt, khóc lóc tự trách bản thân đã không đủ tốt để công tin tưởng, thụ luôn bảo vệ và đặt công lên trên hết, lúc làm nhiệm vụ biết có phục kích, thụ cố tình đuổi công về trước để bảo vệ công an toàn, một mình ở lại đối đầu quân phản loạn. Lúc bị thương làm tinh thần lực bất ổn, thụ thà tự chịu đựng đau đớn 3-4 tháng chứ nhất quyết không chịu kết hợp tinh thần với công vì sợ công nghĩ mình lợi dụng công để trị thương<br><br>CP phụ <br>Truyện có 1 cặp phụ (dẫn đường công x lính gác thụ) xuất hiện thoáng qua và có riêng PNkể quá khứ. Cặp này cũng thụ lụy công truy phu hỏa táng tràng, thụ vì muốn tốt cho công nên cố tình nói lời tàn nhẫn đuổi công đi, sau đó hối hận lên thủ đô mặt dày cầu xin công tha thứ, ko cấn chỗ này thì đọc vô tư
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797075335_9312_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Đơn phương yêu mến nghiện</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Thất Nhật Cẩu Khởi</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/onebook.php?novelid=8433964" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797075335_9312_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Đơn phương yêu mến nghiện</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Thất Nhật Cẩu Khởi</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.jjwxc.net/onebook.php?novelid=8433964" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> 	 1. Chủ công, thụ truy công  	 2. Công vạn nhân mê, tuy rằng mặt lạnh nhưng mỹ nhưng manh  	 3. Không có logic, xin chớ tra cứu. Niên hạ đô thị nhân duyên tình cờ gặp gỡ ngọt văn ung dung HE</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Mỹ công soái thụ, nhược công cường thụ bà con ơi, thụ yêu công điên cuồng, sủng công vô điều kiện và lụy công tới bến, còn côngcực kỳ lý trí, lạnh tình, hời hợt và luôn nắm đằng chuôi<br><br>Công mắc chứng nghiện cảm giác đơn phương để tự mua vui. Ban đầu công chọn thụ  làm đối tượng đơn phương chỉ vì thấy thụ lạnh lùng, khó tiếp cận, chứ thực chất công chẳng thèm quan tâm thụ là ai, chỉ cần một cái "cọc tinh thần" để ngắm cho vui. Với công, thích ai cũng được, chán là có thể vứt bỏ không chút luyến tiếc.<br>Nhưng mà từ đầu đến cuối, công chưa từng phải hạ mình theo đuổi hay hy sinh vì thụ. Công thoải mái nhận sự chăm sóc, chiều chuộng của thụ như lẽ đương nhiên, thậm chí còn đặt điều kiện bắt thụ phải chờ đợi, hoặc thẳng thừng dọa "nếu mày lừa tao, tao sẽ hận anh mãi mãi".<br>Chương cuối thì công không hề nói lời yêu đương mà chỉ bình thản dung túng để thụ yêu và chiều chuộng mình.<br><br><br>Thụ Kỳ Văn đổ gục cực nhanh và yêu công sâu đậm, vô điều kiện. Thụ vốn là người lạnh lùng, ít nói mắc bệnh sạch sẽ và cực kỳ kiềm chế dục vọng, nhưng từ khi gặp công thì phá vỡ mọi nguyên tắc, tự nguyện hạ thấp mình để chiều chuộng công từng li từng tí. Thụ tự tay nấu ăn mang tới tận nơi, thức đêm đo kích cỡ người công để may riêng đồ mặc thoải mái nhất cho công, trải thảm khắp biệt thự chỉ vì công thích đi chân trần, tặng đồng hồ tiền triệu, nhịn đau khi bị công kẹp cửa cắn cào chỉ để dỗ công hết giận. (Tui phái phái cái dụ trải thảm biệt thự nghennnn =)))))))<br>Sau thì thụ thẳng thắn thừa nhận tình cảm giữa hai người không hề bình đẳng, công cầm dao kề tim thụ, chỉ có thụ là người chịu tổn thương, thụ chấp nhận chờ đợi công cả đời dù không có kết quả và mãi mãi yêu mình công.<br><br>** còn nữa, thụ thủ thân như ngọc & chịu đựng tương tư suốt 1 năm khi công ra nước ngoài trao đổi 1 năm và cấm liên lạc, thụ chịu đựng nỗi đau tương tư đến phát điên nhưng vẫn giữ đúng lời hứa không làm phiền, chỉ cách vài ngày lại bay sang nước ngoài thuê nhà đối diện trường công để đứng bên cửa sổ ngắm công từ xa há há há :)))))<br><br>Xung quanh công có nguyên một dàn vệ tinh đều thích công hoặc cưng chiều công như báu vật. Tuy nhiên công hoàn toàn tỉnh táo, chỉ coi họ là bạn bè người nhà chứ hông dây dưa tình cảm.Thụ tuy hay ghen với đám vệ tinh quanh công nhưng chưa bao giờ dám gắt gỏng hay ép buộc công, chỉ biết âm thầm làm nhiều hơn để lấy lòng công.<br><br>Túm lại là công đẹp mỹ manh, ngoan nhưng tâm lạnh như băng, thụ cao to lạnh lùng nhưng gặp công là hóa con cò hớ si tình, lụy công vô đối. 
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> 	 1. Chủ công, thụ truy công  	 2. Công vạn nhân mê, tuy rằng mặt lạnh nhưng mỹ nhưng manh  	 3. Không có logic, xin chớ tra cứu. Niên hạ đô thị nhân duyên tình cờ gặp gỡ ngọt văn ung dung HE</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Mỹ công soái thụ, nhược công cường thụ bà con ơi, thụ yêu công điên cuồng, sủng công vô điều kiện và lụy công tới bến, còn côngcực kỳ lý trí, lạnh tình, hời hợt và luôn nắm đằng chuôi<br><br>Công mắc chứng nghiện cảm giác đơn phương để tự mua vui. Ban đầu công chọn thụ  làm đối tượng đơn phương chỉ vì thấy thụ lạnh lùng, khó tiếp cận, chứ thực chất công chẳng thèm quan tâm thụ là ai, chỉ cần một cái "cọc tinh thần" để ngắm cho vui. Với công, thích ai cũng được, chán là có thể vứt bỏ không chút luyến tiếc.<br>Nhưng mà từ đầu đến cuối, công chưa từng phải hạ mình theo đuổi hay hy sinh vì thụ. Công thoải mái nhận sự chăm sóc, chiều chuộng của thụ như lẽ đương nhiên, thậm chí còn đặt điều kiện bắt thụ phải chờ đợi, hoặc thẳng thừng dọa "nếu mày lừa tao, tao sẽ hận anh mãi mãi".<br>Chương cuối thì công không hề nói lời yêu đương mà chỉ bình thản dung túng để thụ yêu và chiều chuộng mình.<br><br><br>Thụ Kỳ Văn đổ gục cực nhanh và yêu công sâu đậm, vô điều kiện. Thụ vốn là người lạnh lùng, ít nói mắc bệnh sạch sẽ và cực kỳ kiềm chế dục vọng, nhưng từ khi gặp công thì phá vỡ mọi nguyên tắc, tự nguyện hạ thấp mình để chiều chuộng công từng li từng tí. Thụ tự tay nấu ăn mang tới tận nơi, thức đêm đo kích cỡ người công để may riêng đồ mặc thoải mái nhất cho công, trải thảm khắp biệt thự chỉ vì công thích đi chân trần, tặng đồng hồ tiền triệu, nhịn đau khi bị công kẹp cửa cắn cào chỉ để dỗ công hết giận. (Tui phái phái cái dụ trải thảm biệt thự nghennnn =)))))))<br>Sau thì thụ thẳng thắn thừa nhận tình cảm giữa hai người không hề bình đẳng, công cầm dao kề tim thụ, chỉ có thụ là người chịu tổn thương, thụ chấp nhận chờ đợi công cả đời dù không có kết quả và mãi mãi yêu mình công.<br><br>** còn nữa, thụ thủ thân như ngọc & chịu đựng tương tư suốt 1 năm khi công ra nước ngoài trao đổi 1 năm và cấm liên lạc, thụ chịu đựng nỗi đau tương tư đến phát điên nhưng vẫn giữ đúng lời hứa không làm phiền, chỉ cách vài ngày lại bay sang nước ngoài thuê nhà đối diện trường công để đứng bên cửa sổ ngắm công từ xa há há há :)))))<br><br>Xung quanh công có nguyên một dàn vệ tinh đều thích công hoặc cưng chiều công như báu vật. Tuy nhiên công hoàn toàn tỉnh táo, chỉ coi họ là bạn bè người nhà chứ hông dây dưa tình cảm.Thụ tuy hay ghen với đám vệ tinh quanh công nhưng chưa bao giờ dám gắt gỏng hay ép buộc công, chỉ biết âm thầm làm nhiều hơn để lấy lòng công.<br><br>Túm lại là công đẹp mỹ manh, ngoan nhưng tâm lạnh như băng, thụ cao to lạnh lùng nhưng gặp công là hóa con cò hớ si tình, lụy công vô đối. 
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797073984_4329_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Liệt câu lao nhanh</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Tình Nhiệt Khô Diệp</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1248458.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797073984_4329_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Liệt câu lao nhanh</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Tình Nhiệt Khô Diệp</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1248458.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Tác giả ăn tạp, cực đoan khống đảng giẫm lôi tự phụ. Chủ công, kịch tình, cường cường, báo thù</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Truyện này thụ yêu công nhiều hơn hẳn, còn công thì hoàn toàn lý trí, tàn nhẫn, coi mọi thứ chỉ là bàn cờ lợi ích và lợi dụng tình cảm của thụ để đạt mục đích.   <br><br>Công Tân Nhung, tên tiếng Anh là Jevon cực kỳ lý trí, máu lạnh, không hề yêu thụ. Công "mỹ cường thảm" đi lên từ nghịch cảnh để báo thù. Ngay từ văn án  khi thụ tuyệt vọng nói "Không sao đâu, lợi dụng tôi đi", công không hề cảm động. Với công, mọi mối quan hệ chỉ là sự thỏa hiệp với số phận và công cụ để leo lên đỉnh cao. Công biết rõ thụ nảy sinh tình cảm và dục vọng với mình, nên công chủ động thả thính, ban phát những cái chạm hay nụ hôn như một dạng trao đổi ngang giá để sai khiến thụ làm việc cho mình như việc hạ bệ anh trai và em gái nhà họ Tả, hay thao túng đường đua ngựa.<br><br>May phước ko có chuyện quay xe. Kể cả khi lên giường với thụ, công vẫn giữ thái độ công sự, lạnh nhạt, bắt thụ nằm sấp vì "không thích nhìn mặt người khác khi làm tình" và hoàn toàn không có chút lưu luyến hay mềm lòng nào.<br><br>Về thụ  Tả Tầm hoặc Randy: Si tình, lụy công và tự nguyện làm quân cờ, Randy vốn là người sống khép kín, cảnh giác, nhưng lại rơi vào lưới tình của công một cách không lối thoát. Thụ biết thừa công đang lợi dụng mình để đối phó với tình cũ và thâu tóm mã phòng Đạt Phát, nhưng thụ vẫn cam tâm tình nguyện làm con cờ.Chủ động theo đuổi, chiều chuộng và bảo vệ công. Thụ tỉ mỉ gửi hoa tươi thay mới mỗi ngày, học tiếng Trung vì công, sẵn sàng làm mọi việc bẩn thỉu hoặc nguy hiểm thay công, thậm chí chấp nhận nằm dưới làm thụ dù bản thân vốn là người thích kiểm soát, chỉ để chiều theo ý công.<br><br>Tình cũ của công là tra thụ cũ từng phản bội và giam cầm Tân Nhung trong quá khứ, nay quay lại bám đuôi, ghen tuông và muốn nối lại tình xưa. Tuy nhiên, Tân Nhung hiện tại chỉ coi tml đó là kẻ thù và con mồi để vắt kiệt tiền bạc trả thù, tuyệt đối không có chuyện dây dưa tình cảm lại.
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Tác giả ăn tạp, cực đoan khống đảng giẫm lôi tự phụ. Chủ công, kịch tình, cường cường, báo thù</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Truyện này thụ yêu công nhiều hơn hẳn, còn công thì hoàn toàn lý trí, tàn nhẫn, coi mọi thứ chỉ là bàn cờ lợi ích và lợi dụng tình cảm của thụ để đạt mục đích.   <br><br>Công Tân Nhung, tên tiếng Anh là Jevon cực kỳ lý trí, máu lạnh, không hề yêu thụ. Công "mỹ cường thảm" đi lên từ nghịch cảnh để báo thù. Ngay từ văn án  khi thụ tuyệt vọng nói "Không sao đâu, lợi dụng tôi đi", công không hề cảm động. Với công, mọi mối quan hệ chỉ là sự thỏa hiệp với số phận và công cụ để leo lên đỉnh cao. Công biết rõ thụ nảy sinh tình cảm và dục vọng với mình, nên công chủ động thả thính, ban phát những cái chạm hay nụ hôn như một dạng trao đổi ngang giá để sai khiến thụ làm việc cho mình như việc hạ bệ anh trai và em gái nhà họ Tả, hay thao túng đường đua ngựa.<br><br>May phước ko có chuyện quay xe. Kể cả khi lên giường với thụ, công vẫn giữ thái độ công sự, lạnh nhạt, bắt thụ nằm sấp vì "không thích nhìn mặt người khác khi làm tình" và hoàn toàn không có chút lưu luyến hay mềm lòng nào.<br><br>Về thụ  Tả Tầm hoặc Randy: Si tình, lụy công và tự nguyện làm quân cờ, Randy vốn là người sống khép kín, cảnh giác, nhưng lại rơi vào lưới tình của công một cách không lối thoát. Thụ biết thừa công đang lợi dụng mình để đối phó với tình cũ và thâu tóm mã phòng Đạt Phát, nhưng thụ vẫn cam tâm tình nguyện làm con cờ.Chủ động theo đuổi, chiều chuộng và bảo vệ công. Thụ tỉ mỉ gửi hoa tươi thay mới mỗi ngày, học tiếng Trung vì công, sẵn sàng làm mọi việc bẩn thỉu hoặc nguy hiểm thay công, thậm chí chấp nhận nằm dưới làm thụ dù bản thân vốn là người thích kiểm soát, chỉ để chiều theo ý công.<br><br>Tình cũ của công là tra thụ cũ từng phản bội và giam cầm Tân Nhung trong quá khứ, nay quay lại bám đuôi, ghen tuông và muốn nối lại tình xưa. Tuy nhiên, Tân Nhung hiện tại chỉ coi tml đó là kẻ thù và con mồi để vắt kiệt tiền bạc trả thù, tuyệt đối không có chuyện dây dưa tình cảm lại.
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797073515_5490_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Máy móc thiên sứ</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Đại Vương Miêu</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/306997/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797073515_5490_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Máy móc thiên sứ</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Đại Vương Miêu</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/306997/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Phảng phất sinh đại mỹ nhân côngx chiến thần soái thụ, , chủ công thị giác, thụ sủng công, trung thiên</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Công là Seraphiel - 011 AI đời đầu mang cơ thể người máy phỏng sinh, về bản chất là không có cảm xúc loài người, không có xúc giác nhiệt độ cơ thể (mãi đến chương 12-13 mới lắp thiết bị cảm ứng sinh lý). Thụ Lâm Sóc là chiến thần loài người.<br><br>Thụ yêu sâu đậm si tình chủ động. Thụ au trận đấu 3 năm trước bị tổn thương não nặng, vừa hồi phục việc đầu tiên là tìm công, chủ động cầu hôn, kéo công đi đăng ký kết hôn ở hành tinh khác<br><br>Mấy cảnh H thì thụ khao khát, quỳ hôn chân công như tín đồ sùng bái thần minh, lúc nào cũng thèm khát sự đáp lại từ công í<br><br>Về công thì công nói thẳng với thụ là với công, mọi thứ chỉ là vật phẩm, hoa hay người cũng giống nhau, không có khái niệm thích hay không thích. Toàn bộ quá trình công đều mang cảm giác thần minh - AI rủ lòng thương và dung túng cho tín đồ loài người, chứ không có sự cuồng nhiệt.
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Phảng phất sinh đại mỹ nhân côngx chiến thần soái thụ, , chủ công thị giác, thụ sủng công, trung thiên</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Công là Seraphiel - 011 AI đời đầu mang cơ thể người máy phỏng sinh, về bản chất là không có cảm xúc loài người, không có xúc giác nhiệt độ cơ thể (mãi đến chương 12-13 mới lắp thiết bị cảm ứng sinh lý). Thụ Lâm Sóc là chiến thần loài người.<br><br>Thụ yêu sâu đậm si tình chủ động. Thụ au trận đấu 3 năm trước bị tổn thương não nặng, vừa hồi phục việc đầu tiên là tìm công, chủ động cầu hôn, kéo công đi đăng ký kết hôn ở hành tinh khác<br><br>Mấy cảnh H thì thụ khao khát, quỳ hôn chân công như tín đồ sùng bái thần minh, lúc nào cũng thèm khát sự đáp lại từ công í<br><br>Về công thì công nói thẳng với thụ là với công, mọi thứ chỉ là vật phẩm, hoa hay người cũng giống nhau, không có khái niệm thích hay không thích. Toàn bộ quá trình công đều mang cảm giác thần minh - AI rủ lòng thương và dung túng cho tín đồ loài người, chứ không có sự cuồng nhiệt.
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797073142_3897_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Kịch câm có tiếng (Hữu thanh mặc kịch)</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Tửu Nhưỡng Băng Đậu Hoa</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://m.gongzicp.com/novel-2235097.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797073142_3897_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Kịch câm có tiếng (Hữu thanh mặc kịch)</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Tửu Nhưỡng Băng Đậu Hoa</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://m.gongzicp.com/novel-2235097.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Ngược banh chành, trời sinh câm điếc công × ô dù thụ.	Ngôi thứ nhất chủ công  	Thấp công, thụ sủng công cưng chiều công, công ỷ lại thụ</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Thụ lụy công sâu đậm, hy sinh và nuông chiều vô điều kiện. Lương Trí Thành lớn hơn công 6 tuổi, bề ngoài là đại ca xã hội đen tàn nhẫn, ngầm làm nội gián cho cảnh sát, nhưng trước mặt Bạch Yến (công<br>)  thì luôn ở thế hạ phong, nhẫn nhịn và sợ hãi mất đi công.<br><br>Vì áy náy chuyện năm xưa rời làng đi lập nghiệp 3 năm khiến công bị bắt nạt đến phát bệnh tâm thần, thụ về đón công và dốc toàn bộ tâm sức, tiền bạc để bù đắp.Chi tiết hy sinh,tự hành xác của thụ: Thụ sẵn sàng để công đánh đập, cắn xé, dùng đá ném rách thịt , trên người thụ có 21 vết sẹo, trong đó 6 vết là do công tạo ra.<br><br> Đỉnh điểm là khi công tuyệt thực muốn chết trong bệnh viện, thụ đã tự tay cầm dao đâm vào ngực mình để dỗ công ăn cơm; hay lúc đi làm nhiệm vụ, thụ dồn toàn bộ vệ sĩ đi bảo vệ công, để bản thân đơn độc bị đánh thập tử nhất sinh, suýt mất mạng.<br><br>Công (Bạch Yến) lý trí, giữ vị thế cao và dung túng bình thản. Công bị câm điếc bẩm sinh, dáng người nhỏ nhắn yếu ớt nhưng tâm lý cực kỳ tỉnh táo, sắc bén và có phần tàn nhẫn, bên ngoài là cáo tuyết trắng muốt đáng thương, bên trong là hoa ăn thịt người.<br><br>Phần lớn thời gian trong truyện, công mang tâm lý hận và lợi dụng thụ để trả thù kẻ xấu, trị bệnh và tìm đường tự lập. Công cố tình dàn dựng cảnh báo cảnh sát bắt thụ, đập bát tự rạch tay để ép thụ lộ diện, thậm chí thẳng thắn thừa nhận với bác sĩ tâm lý rằng mình không yêu thụ mà chỉ đang dựa vào sự áy náy của thụ để sống.<br><br>Về cuối truyện, sau khi cùng trải qua sinh tử, bị kẻ thù bắt cóc, thụ đỡ đạn và quỳ gối cầu xin vì công, và được cấy ốc tai điện tử, công mới dần buông bỏ chấp niệm hận thù, chấp nhận ở bên thụ. <br><br>Công luôn chủ động đòi hỏi tự do, trêu chọc khiến thụ ghen tuông phát điên nhưng thụ vẫn phải cắn răng nhường nhịn.<br><br> Đến phiên ngoại khi thụ sắp 30 tuổi, làm tổng tài, thụ vẫn nơm nớp lo sợ mình già đi sẽ bị công chê bai, bỏ rơi, luôn phải dò xét từng biểu cảm của công và ngoan ngoãn nhận sai mỗi khi công giận dỗi.<br><br>Công có bệnh tâm lý trầm cảm nặng, hoang tưởng, từng có hành vi tự làm hại bản thân để ép thụ xuất hiện/chứng minh thụ chưa chết, còn thụ có tính chiếm hữu rất mạnh, lắp camera theo dõi khắp nhà, giam lỏng nhẹ vì sợ công gặp nguy hiểm nhưng tuyệt đối không bao giờ dám làm đau hay trái ý công.
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Ngược banh chành, trời sinh câm điếc công × ô dù thụ.	Ngôi thứ nhất chủ công  	Thấp công, thụ sủng công cưng chiều công, công ỷ lại thụ</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Thụ lụy công sâu đậm, hy sinh và nuông chiều vô điều kiện. Lương Trí Thành lớn hơn công 6 tuổi, bề ngoài là đại ca xã hội đen tàn nhẫn, ngầm làm nội gián cho cảnh sát, nhưng trước mặt Bạch Yến (công<br>)  thì luôn ở thế hạ phong, nhẫn nhịn và sợ hãi mất đi công.<br><br>Vì áy náy chuyện năm xưa rời làng đi lập nghiệp 3 năm khiến công bị bắt nạt đến phát bệnh tâm thần, thụ về đón công và dốc toàn bộ tâm sức, tiền bạc để bù đắp.Chi tiết hy sinh,tự hành xác của thụ: Thụ sẵn sàng để công đánh đập, cắn xé, dùng đá ném rách thịt , trên người thụ có 21 vết sẹo, trong đó 6 vết là do công tạo ra.<br><br> Đỉnh điểm là khi công tuyệt thực muốn chết trong bệnh viện, thụ đã tự tay cầm dao đâm vào ngực mình để dỗ công ăn cơm; hay lúc đi làm nhiệm vụ, thụ dồn toàn bộ vệ sĩ đi bảo vệ công, để bản thân đơn độc bị đánh thập tử nhất sinh, suýt mất mạng.<br><br>Công (Bạch Yến) lý trí, giữ vị thế cao và dung túng bình thản. Công bị câm điếc bẩm sinh, dáng người nhỏ nhắn yếu ớt nhưng tâm lý cực kỳ tỉnh táo, sắc bén và có phần tàn nhẫn, bên ngoài là cáo tuyết trắng muốt đáng thương, bên trong là hoa ăn thịt người.<br><br>Phần lớn thời gian trong truyện, công mang tâm lý hận và lợi dụng thụ để trả thù kẻ xấu, trị bệnh và tìm đường tự lập. Công cố tình dàn dựng cảnh báo cảnh sát bắt thụ, đập bát tự rạch tay để ép thụ lộ diện, thậm chí thẳng thắn thừa nhận với bác sĩ tâm lý rằng mình không yêu thụ mà chỉ đang dựa vào sự áy náy của thụ để sống.<br><br>Về cuối truyện, sau khi cùng trải qua sinh tử, bị kẻ thù bắt cóc, thụ đỡ đạn và quỳ gối cầu xin vì công, và được cấy ốc tai điện tử, công mới dần buông bỏ chấp niệm hận thù, chấp nhận ở bên thụ. <br><br>Công luôn chủ động đòi hỏi tự do, trêu chọc khiến thụ ghen tuông phát điên nhưng thụ vẫn phải cắn răng nhường nhịn.<br><br> Đến phiên ngoại khi thụ sắp 30 tuổi, làm tổng tài, thụ vẫn nơm nớp lo sợ mình già đi sẽ bị công chê bai, bỏ rơi, luôn phải dò xét từng biểu cảm của công và ngoan ngoãn nhận sai mỗi khi công giận dỗi.<br><br>Công có bệnh tâm lý trầm cảm nặng, hoang tưởng, từng có hành vi tự làm hại bản thân để ép thụ xuất hiện/chứng minh thụ chưa chết, còn thụ có tính chiếm hữu rất mạnh, lắp camera theo dõi khắp nhà, giam lỏng nhẹ vì sợ công gặp nguy hiểm nhưng tuyệt đối không bao giờ dám làm đau hay trái ý công.
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797072621_7522_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Xin lưu tâm bắt người chim cạm bẫy</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Nhất Đâu Tiểu Cẩu Thự Bính</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-2216853.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797072621_7522_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Xin lưu tâm bắt người chim cạm bẫy</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Nhất Đâu Tiểu Cẩu Thự Bính</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-2216853.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Trùng sinh, ngụy dưỡng thành. Thụ truy công.  	Yến Quy Miên × Phương Chi Trú.  	Yến Quy Miên 1. Tuổi tác kém đại khái ở 13 tuổi trên dưới.</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Thụ lụy sâu, si tình đến mức bệnh hoạn<br><br>Kiếp trước vì nhát gan bỏ lỡ công, kiếp này trọng sinh về thụ xác định vứt hết liêm sỉ, lên kế hoạch bài bản để bám dính và theo đuổi công.<br>Thụ yêu công sâu đậm, lụy đến mức cực đoan và sẵn sàng tự hành xác để giữ chân công ,cố tình chọc chú ruột đánh bầm dập, tự rạch tay đổ máu để ép công đón về ở chung, tự cắn nát cổ tay khi lo cho công. Thụ luôn ở thế hạ phong, khóc lóc, cầu xin tình yêu từ công (có câu "cầu xin anh yêu em đi được không" trong truyện í).<br><br>Công (Yến Quy Miên) – Lý trí, giữ vị thế cao và bình thản dung túng:<br><br>Công niên thượng lớn hơn thụ 13 tuổi, ban đầu cưu mang thụ hoàn toàn xuất phát từ lòng trắc ẩn và trách nhiệm của một người anh trai.<br><br>Khi biết tình cảm của thụ, công rất tỉnh táo, lý trí phân tích đúng sai và từng cố tình đẩy thụ ra xa để thụ có tương lai tốt hơn. Về sau, trước sự bám dính không rời của thụ, công mới dần mềm lòng, chấp nhận thử tìm hiểu và bao dung, tình cảm luôn lệch hẳn về phía thụ yêu và lụy công nhiều hơn.<br><br>Mắc cười thụ khóc lóc nháo nhào đòi thắt cổ (note tui ghi lại khi tải truyện)
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Trùng sinh, ngụy dưỡng thành. Thụ truy công.  	Yến Quy Miên × Phương Chi Trú.  	Yến Quy Miên 1. Tuổi tác kém đại khái ở 13 tuổi trên dưới.</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Thụ lụy sâu, si tình đến mức bệnh hoạn<br><br>Kiếp trước vì nhát gan bỏ lỡ công, kiếp này trọng sinh về thụ xác định vứt hết liêm sỉ, lên kế hoạch bài bản để bám dính và theo đuổi công.<br>Thụ yêu công sâu đậm, lụy đến mức cực đoan và sẵn sàng tự hành xác để giữ chân công ,cố tình chọc chú ruột đánh bầm dập, tự rạch tay đổ máu để ép công đón về ở chung, tự cắn nát cổ tay khi lo cho công. Thụ luôn ở thế hạ phong, khóc lóc, cầu xin tình yêu từ công (có câu "cầu xin anh yêu em đi được không" trong truyện í).<br><br>Công (Yến Quy Miên) – Lý trí, giữ vị thế cao và bình thản dung túng:<br><br>Công niên thượng lớn hơn thụ 13 tuổi, ban đầu cưu mang thụ hoàn toàn xuất phát từ lòng trắc ẩn và trách nhiệm của một người anh trai.<br><br>Khi biết tình cảm của thụ, công rất tỉnh táo, lý trí phân tích đúng sai và từng cố tình đẩy thụ ra xa để thụ có tương lai tốt hơn. Về sau, trước sự bám dính không rời của thụ, công mới dần mềm lòng, chấp nhận thử tìm hiểu và bao dung, tình cảm luôn lệch hẳn về phía thụ yêu và lụy công nhiều hơn.<br><br>Mắc cười thụ khóc lóc nháo nhào đòi thắt cổ (note tui ghi lại khi tải truyện)
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797072240_1572_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Chỉ vì ngươi si cuồng</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Băng Điểu Viện</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/302077/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797072240_1572_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Chỉ vì ngươi si cuồng</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Băng Điểu Viện</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.sosad.fun/threads/302077/profile" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Ôn nhu tướng mạo đẹp tiến tới nghèo côngX si hán tự bênh khốc ca phú ba đời thụ.  	ESports nội dung không phải rất nhiều, bản chất là thụ truy công tiểu ngọt văn ~</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        <br>Thụ (Đường Ninh) yêu và lụy công (Lý Lương Tu) hơn hẳn từ đầu đến cuối; công thì lý trí, bình thản, dung túng và không hề có màn quay xe sang lụy hay sủng ngược lại thụ. <br><br>Thụ yêu thầm công suốt 2 năm trời từ hồi công còn làm streamer nghèo kiết xác ở quán net, dùng nhiều nick phụ làm "anh cả" nạp hàng chục vạn tệ nuôi công, thậm chí xin chị họ đầu tư kéo công về chung chiến đội.<br><br>Vào đội rồi thì như bảo mẫu" chăm sóc công từ bữa ăn giấc ngủ, bóc tôm, mua quần áo xịn, chạy 3km giữa đêm mua bánh trứng gà cho công ăn, lén hít khăn tắm của công để tự xử, theo công về tận vùng quê nghèo ăn Tết và chủ động tỏ tình trước.<br><br>Tới tận chương cuối khi phải đi Mỹ du học, thụ vẫn là người khóc lóc, quyến luyến, bay từ Mỹ sang Nhật chỉ để ở bên công một đêm sau giải thế giới, đòi làm cờ hó của công và hứa học xong sẽ về cầu hôn.<br><br>Còn về công, tâm trí công từ đầu chí cuối đặt nặng nhất là kiếm tiền nuôi em trai em gái và trả nợ cho cậu. Lúc đầu đồng ý xào CP với thụ cũng chỉ vì quản lý hứa tăng lương và có thêm thu nhập.<br><br>Công vốn là trai thẳng vô dục vô cầu, khi thụ tỏ tình và đòi làm chuyện ấy thì công phản ứng rất bình thản kiểu không ghét, vậy mày thử theo đuổi xem. Sau khi xác nhận yêu đương, công đối xử với thụ dịu dàng, bao dung và có trách nhiệm (kiểu người lớn chiều em nhỏ), nhưng tuyệt đối không lụy tình hay hy sinh mù quáng.<br><br>Cảnh chia tay cuối truyện thể hiện rõ sự chênh lệch: thụ bịn rịn quay đầu nhìn mãi không nỡ đi, còn công đứng nhìn máy bay bay đi rồi bình thản quay lưng bước tiếp vì biết chắc thụ ở đầu bên kia thế giới sẽ mãi đợi và nhớ mình.<br><br>Cảnh H có chi tiết thụ chủ động tự khuếch trương cho mình, khẩu giao/nuốt cho công, và bắt công lấy chân dẫm lên dục vọng của mình (thụ hơi M/si hán)
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Ôn nhu tướng mạo đẹp tiến tới nghèo côngX si hán tự bênh khốc ca phú ba đời thụ.  	ESports nội dung không phải rất nhiều, bản chất là thụ truy công tiểu ngọt văn ~</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            <br>Thụ (Đường Ninh) yêu và lụy công (Lý Lương Tu) hơn hẳn từ đầu đến cuối; công thì lý trí, bình thản, dung túng và không hề có màn quay xe sang lụy hay sủng ngược lại thụ. <br><br>Thụ yêu thầm công suốt 2 năm trời từ hồi công còn làm streamer nghèo kiết xác ở quán net, dùng nhiều nick phụ làm "anh cả" nạp hàng chục vạn tệ nuôi công, thậm chí xin chị họ đầu tư kéo công về chung chiến đội.<br><br>Vào đội rồi thì như bảo mẫu" chăm sóc công từ bữa ăn giấc ngủ, bóc tôm, mua quần áo xịn, chạy 3km giữa đêm mua bánh trứng gà cho công ăn, lén hít khăn tắm của công để tự xử, theo công về tận vùng quê nghèo ăn Tết và chủ động tỏ tình trước.<br><br>Tới tận chương cuối khi phải đi Mỹ du học, thụ vẫn là người khóc lóc, quyến luyến, bay từ Mỹ sang Nhật chỉ để ở bên công một đêm sau giải thế giới, đòi làm cờ hó của công và hứa học xong sẽ về cầu hôn.<br><br>Còn về công, tâm trí công từ đầu chí cuối đặt nặng nhất là kiếm tiền nuôi em trai em gái và trả nợ cho cậu. Lúc đầu đồng ý xào CP với thụ cũng chỉ vì quản lý hứa tăng lương và có thêm thu nhập.<br><br>Công vốn là trai thẳng vô dục vô cầu, khi thụ tỏ tình và đòi làm chuyện ấy thì công phản ứng rất bình thản kiểu không ghét, vậy mày thử theo đuổi xem. Sau khi xác nhận yêu đương, công đối xử với thụ dịu dàng, bao dung và có trách nhiệm (kiểu người lớn chiều em nhỏ), nhưng tuyệt đối không lụy tình hay hy sinh mù quáng.<br><br>Cảnh chia tay cuối truyện thể hiện rõ sự chênh lệch: thụ bịn rịn quay đầu nhìn mãi không nỡ đi, còn công đứng nhìn máy bay bay đi rồi bình thản quay lưng bước tiếp vì biết chắc thụ ở đầu bên kia thế giới sẽ mãi đợi và nhớ mình.<br><br>Cảnh H có chi tiết thụ chủ động tự khuếch trương cho mình, khẩu giao/nuốt cho công, và bắt công lấy chân dẫm lên dục vọng của mình (thụ hơi M/si hán)
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://sigende.io.vn/image/img_1797071846_2756_0.jpg" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Chỉ do cố ý</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1697976.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://sigende.io.vn/image/img_1797071846_2756_0.jpg" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Chỉ do cố ý</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1697976.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Cường cường, ác miệng bình hoa công * não động mở ra ngôi sao màn bạc thụ</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Truyện có tag tự công lược dành riêng cho thụ. Giang Dã là người rung động trước, tự biên tự diễn nghĩ rằng công (Tạ Nghiên) yêu thầm mình, từ đó nảy sinh tình cảm sâu đậm và chủ động theo đuổi, chiều chuộng công hết nấc. Dù bị công mắng thẳng mặt không nể nang (như "ngu như heo", "mặt dày", giơ ngón giữa...), thụ không những không giận mà còn tự huyễn hoặc (thấy công giơ ngón giữa lại tưởng công đòi nhẫn cưới:))))). Thụ luôn tìm mọi cách bảo vệ, chăm sóc và đứng ra gánh vác cho công,đấm thẳng tay kẻ quay lén để bênh công, thậm chí thực chất thụ chính là người đã âm thầm xử lý kẻ làm hại chị hàng xóm của công<br><br>Công thì tiếp cận thụ ban đầu hoàn toàn vì mục đích riêng - điều tra chân tướng cái chết của chị hàng xó), thái độ với thụ cực kỳ tỉnh táo, phũ phàng và sẵn sàng khịa hoặc né tránh thụ. Trong suốt nửa đầu truyện, công không hề lụy thụ mà luôn đặt lý trí và mục tiêu báo ân lên hàng đầu; về sau mới dần đón nhận sự chăm sóc, theo đuổi nhiệt tình của thụ. Sau khi trút bỏ được gánh nặng điều tra và nhận ra tình cảm chân thành của thụ, công mới dần hạ phòng bị và đáp lại tình cảm của thụ (chuyển từ thái độ phũ phàng, lợi dụng sang chấp nhận ở bên thụ). công đón nhận và đáp lại chừng mực ó
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Cường cường, ác miệng bình hoa công * não động mở ra ngôi sao màn bạc thụ</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Truyện có tag tự công lược dành riêng cho thụ. Giang Dã là người rung động trước, tự biên tự diễn nghĩ rằng công (Tạ Nghiên) yêu thầm mình, từ đó nảy sinh tình cảm sâu đậm và chủ động theo đuổi, chiều chuộng công hết nấc. Dù bị công mắng thẳng mặt không nể nang (như "ngu như heo", "mặt dày", giơ ngón giữa...), thụ không những không giận mà còn tự huyễn hoặc (thấy công giơ ngón giữa lại tưởng công đòi nhẫn cưới:))))). Thụ luôn tìm mọi cách bảo vệ, chăm sóc và đứng ra gánh vác cho công,đấm thẳng tay kẻ quay lén để bênh công, thậm chí thực chất thụ chính là người đã âm thầm xử lý kẻ làm hại chị hàng xóm của công<br><br>Công thì tiếp cận thụ ban đầu hoàn toàn vì mục đích riêng - điều tra chân tướng cái chết của chị hàng xó), thái độ với thụ cực kỳ tỉnh táo, phũ phàng và sẵn sàng khịa hoặc né tránh thụ. Trong suốt nửa đầu truyện, công không hề lụy thụ mà luôn đặt lý trí và mục tiêu báo ân lên hàng đầu; về sau mới dần đón nhận sự chăm sóc, theo đuổi nhiệt tình của thụ. Sau khi trút bỏ được gánh nặng điều tra và nhận ra tình cảm chân thành của thụ, công mới dần hạ phòng bị và đáp lại tình cảm của thụ (chuyển từ thái độ phũ phàng, lợi dụng sang chấp nhận ở bên thụ). công đón nhận và đáp lại chừng mực ó
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/658f095354b80878978d8f94?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Dễ cảm rum</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Thất Nhật Cẩu Kỷ - Dễ cảm Rum [ ABO ]</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/de-cam-rum-abo-ZYRxdjzLcnbVjWfq" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/658f095354b80878978d8f94?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Dễ cảm rum</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả: Thất Nhật Cẩu Kỷ</span> Dễ cảm Rum [ ABO ]</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/de-cam-rum-abo-ZYRxdjzLcnbVjWfq" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> 1. Chịu truy công được sủng ái công công giường nhược  2. Vạn nhân mê mỹ công có mấy cái pháo hôi chịu  3. Tương lai abo bối cảnh tư thiết như núi  4. Công thụ đều sẽ khỏi hẳn 1v1 HE  5. Cảm tạ thích không mừng không cần báo cho vô logic chớ miệt mài theo đuổi!</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Bạn công của chúng ta trong truyện này là một nhóc đáng thương (sao mà truyện em thích nào công cụng đáng thương zậy..) - ẻm là alpha, nhưng mà lúc em phân hoá thì lại bị ngta chơi xấu, dùng thuốc tác động lên kỳ phân hoá của ẻm (đoán xem "người ta" này là ai nào 😇) - nên là sau này mỗi lần tới kỳ phát tình, em đều rất khổ sở, vì là tin tức tố của em không ổn định, tới kỳ là nó bùng nổ dữ dội lắm, tới mức không một ai có thể lại gần em. Đừng nói là lại gần, ngay cả việc đứng vững, có thể nhìn thẳng vào em, hay là việc nghe thấy em cũng đã rất bất khả thi rồi. Mọi người đều sẽ bị tin tức tố có cường độ đậm đặc của em đè xuống chân, bị ép phải cong lưng cúi đầu, chưa từng có ai là ngoại lệ, ngay cả sau này khi thụ mới gặp em cũng thế. <br><br>Chính vì sự bất thường này, nên từ khi em thành niên tới mãi về sau, em chưa từng được người khác ôm lấy, chưa từng được cảm nhận hơi ấm của ai, trong những giờ phút mà em khát cầu chúng nhất. Em cắn xé, cào cấu lấy thân thể mình, mong muốn những thứ này có thể thay em giảm bớt ngọn lửa đang thiêu đốt, nhưng là vô dụng, tới mức em cảm thấy mình sẽ có khả năng chết đi, em cảm thấy mình không chịu nổi nữa. <br><br>Lúc này, thụ đến. Thụ đã đến gặp em từ lúc mà em vẫn còn chịu đựng được nỗi thống khổ của kỳ phát tình, từ lần đầu tiên ngửi thấy mùi của em, thụ đã muốn hôn em rồi biến tháiii, và đương nhiên, thụ không biết, bạn công nhà mình chắc chắn sẽ không nói về nỗi đau của bạn với người mà bạn mới chỉ gặp có vài ba lần. Cho dù trong vài ba lần đó, thụ đã nhìn thấy và bù đắp được kha khá những thứ lộ ra ở mặt ngoài cho em (mua găng tay chiến đấu cho em nè; mua đồ chiến cho em nữa nè - toàn là mấy thứ em khát vọng thôi).<br><br>Từ lúc thụ gặp công, chỉ có duy nhất một lần công phát tình mà thụ không biết, lúc này em đang ở nhà với "người ta", và cũng mới gặp thụ được vài buổi thoai à. Còn lại về sau, mỗi một lần em phát tình, rơi vào đầm lầy của sự khao khát được ôm, được vuốt ve, được hôn, nhưng chỉ cảm nhận được sự trống rỗng - thụ đều ở đó với em. Cho dù vài ba lần đầu thụ cũng không có cách nào chạm vào, không có cách nào giải toả sự nóng cháy của em, nhưng thụ đã là người duy nhất có thể nhìn vào em, nhìn thẳng vào cơ thể xinh đẹp của em; cũng là người duy nhất có thể nghe được từng tiếng rên rỉ kêu khóc của người này. Mỗi một lần thụ đều trầy da tróc vẩy, máu chảy thành sông, nhưng thụ chưa từng quan tâm, cũng không thèm để ý, vậy nên, thụ cũng trở thành người duy nhất có thể ôm em về sau khi em đã ổn định lại, đó cũng là lần đầu tiên bạn công của chúng ta cảm nhận được hơi ấm của con người khi ở trong giai đoạn như thế. <br><br>Về sau, thụ vì công mà cắt tuyến thể của mình, điều này có ý nghĩa và nặng nề hơn với thụ khi đem so với tất cả mọi người. Trong một thế giới khi mà mọi người đều đổ xô làm nghiên cứu, coi thường việc chiến đấu, thì chỉ có thụ là cố chấp theo đuổi con đường này từ nhỏ đến lớn, cuộc đời của thụ trước khi gặp công chỉ có chiến đấu, chiến đấu, và chiến đấu, việc này dường như đã trở thành tín ngưỡng. Nên khi thụ cắt đứt tuyến thể của mình nghĩa là thụ cũng tự tay cắt đứt con đường mình đã quyết tâm chọn, cũng từ bỏ tín ngưỡng của bản thân. Không những thế, khi không còn tuyến thể nữa, thụ cũng đã không còn khả năng ngửi lấy mùi của công, mặc dù đó là mùi hương mà thụ yêu nhất trên đời. Thụ cũng không có cách nào biết được trên người em có đang bị trộn lẫn với mùi tin tức tố của ai khác hay không, khi xung quanh em nhiều ong bướm như vậy. Với độ yêu công của thụ thì chúng ta có thể tự hiểu sự khó chịu và bất an này he ~ <br><br>Nhưng bỏ mặc tất cả những điều đó, thụ vẫn không hề hối hận, chưa từng chần chừ, thụ đã dứt khoát và quyết liệt đăng ký làm giải phẫu, cắt đứt hết mọi thứ của mình, chỉ giữ lại công, cho dù thụ biết rõ là làm như này cũng chưa chắc đã được công ghi nhận, hay có thể trở thành một ai đó của em, thụ cũng vẫn chỉ là một người theo đuổi bình thường trong bao người theo đuổi khác, chỉ có điều là thụ có thể an ủi và ôm lấy em mỗi khi em cần, mà thôi. <br><br>Chưa dừng lại ở đó, vì đã không thể chiến đấu, và quan trọng nhất là vì muốn chữa khỏi cho công, thụ đã đâm đầu vào nghiên cứu, đi vào con đường mà trước kia đã được nghe quá quá nhiều lời khuyên nhưng vẫn không thèm chọn. Và đúng là không hổ danh là thụ, bạn đã thật sự nghiên cứu ra được loại thuốc có thể chữa khỏi cho em. Đến khi tính chích cho em, nghe thấy em bất an, thụ còn tính chích thử cho mình trước để em an tâm - dù thụ chế thuốc này là dựa trên các thông số của cơ thể công, sẽ an toàn với công chứ chưa chắc đã an toàn với mình. <br><br>Với tất cả những gì thụ đã làm được, và cả tình yêu tới mức không biết nên nhận xét gì của thụ với bạn nhà mình, em chấm bạn này 10đ. Chị thấy từ đầu giờ em đâu có chê gì bạn đúng hông ~~ <br>Chắc kiểu này hợp gu em á.. <br><br>Nhma mấy đứa ong bướm của công thì em chê nha, chê mạnh luôn. Một đứa thì cứ như biến thái ấy, lộ rõ sự si mê.<br><br>tiếp ... cũng giúp được công vài chuyện, nhưng lại bị gia đình đè ép, nên cũng bỏ lỡ cơ hội được ôm em. Một đứa thì bị điên, eo ôi khiếp, em ghét thằng này dễ sợ, miệng thì lúc nào cũng nói yêu nhưng làm thì không thấy làm gì. Một "người ta" mang danh yêu, nhưng lại làm đủ mọi thứ chỉ để giữ em lại ở bên cạnh mình, sau này còn chơi trò bắt cóc nữa cơ, gớm ói. Còn một người thì sau này mới xuất hiện, dòm thì có vẻ đạo mạo đàng hoàng nhma vẫn cứ bủn bủn lmao thế nào ấy. Em ghét hết cả 4 luôn chời ơi (cũng hông nhớ là còn ai không vì ong bứm của bạn công nhà mình cũng nhiều lắmm).<br><br>Mà, bạn công trong truyện này S ngầm á chị :)))) <br>Em hông biết diễn tả sao nhưng mà cách bạn tương tác với cái mớ này và cả với thụ nữa đều giống dạy chó kiểu gì á :)))) đọc khá thú zị. Chỉ có điều là thụ ngoan hơn nên đỡ tốn thời gian ra dạy hơn thoi ~<br><br>Túm cái váy lại, bộ này nếu chỉ xét mqh giữa công - thụ thì em chấm 10đ. Còn có cái bầy kia vô thì tụt xuống còn 8 (đất diễn của cái đống đó cũng khả thi á chị, đọc mắc mợt)
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> 1. Chịu truy công được sủng ái công công giường nhược  2. Vạn nhân mê mỹ công có mấy cái pháo hôi chịu  3. Tương lai abo bối cảnh tư thiết như núi  4. Công thụ đều sẽ khỏi hẳn 1v1 HE  5. Cảm tạ thích không mừng không cần báo cho vô logic chớ miệt mài theo đuổi!</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Bạn công của chúng ta trong truyện này là một nhóc đáng thương (sao mà truyện em thích nào công cụng đáng thương zậy..) - ẻm là alpha, nhưng mà lúc em phân hoá thì lại bị ngta chơi xấu, dùng thuốc tác động lên kỳ phân hoá của ẻm (đoán xem "người ta" này là ai nào 😇) - nên là sau này mỗi lần tới kỳ phát tình, em đều rất khổ sở, vì là tin tức tố của em không ổn định, tới kỳ là nó bùng nổ dữ dội lắm, tới mức không một ai có thể lại gần em. Đừng nói là lại gần, ngay cả việc đứng vững, có thể nhìn thẳng vào em, hay là việc nghe thấy em cũng đã rất bất khả thi rồi. Mọi người đều sẽ bị tin tức tố có cường độ đậm đặc của em đè xuống chân, bị ép phải cong lưng cúi đầu, chưa từng có ai là ngoại lệ, ngay cả sau này khi thụ mới gặp em cũng thế. <br><br>Chính vì sự bất thường này, nên từ khi em thành niên tới mãi về sau, em chưa từng được người khác ôm lấy, chưa từng được cảm nhận hơi ấm của ai, trong những giờ phút mà em khát cầu chúng nhất. Em cắn xé, cào cấu lấy thân thể mình, mong muốn những thứ này có thể thay em giảm bớt ngọn lửa đang thiêu đốt, nhưng là vô dụng, tới mức em cảm thấy mình sẽ có khả năng chết đi, em cảm thấy mình không chịu nổi nữa. <br><br>Lúc này, thụ đến. Thụ đã đến gặp em từ lúc mà em vẫn còn chịu đựng được nỗi thống khổ của kỳ phát tình, từ lần đầu tiên ngửi thấy mùi của em, thụ đã muốn hôn em rồi biến tháiii, và đương nhiên, thụ không biết, bạn công nhà mình chắc chắn sẽ không nói về nỗi đau của bạn với người mà bạn mới chỉ gặp có vài ba lần. Cho dù trong vài ba lần đó, thụ đã nhìn thấy và bù đắp được kha khá những thứ lộ ra ở mặt ngoài cho em (mua găng tay chiến đấu cho em nè; mua đồ chiến cho em nữa nè - toàn là mấy thứ em khát vọng thôi).<br><br>Từ lúc thụ gặp công, chỉ có duy nhất một lần công phát tình mà thụ không biết, lúc này em đang ở nhà với "người ta", và cũng mới gặp thụ được vài buổi thoai à. Còn lại về sau, mỗi một lần em phát tình, rơi vào đầm lầy của sự khao khát được ôm, được vuốt ve, được hôn, nhưng chỉ cảm nhận được sự trống rỗng - thụ đều ở đó với em. Cho dù vài ba lần đầu thụ cũng không có cách nào chạm vào, không có cách nào giải toả sự nóng cháy của em, nhưng thụ đã là người duy nhất có thể nhìn vào em, nhìn thẳng vào cơ thể xinh đẹp của em; cũng là người duy nhất có thể nghe được từng tiếng rên rỉ kêu khóc của người này. Mỗi một lần thụ đều trầy da tróc vẩy, máu chảy thành sông, nhưng thụ chưa từng quan tâm, cũng không thèm để ý, vậy nên, thụ cũng trở thành người duy nhất có thể ôm em về sau khi em đã ổn định lại, đó cũng là lần đầu tiên bạn công của chúng ta cảm nhận được hơi ấm của con người khi ở trong giai đoạn như thế. <br><br>Về sau, thụ vì công mà cắt tuyến thể của mình, điều này có ý nghĩa và nặng nề hơn với thụ khi đem so với tất cả mọi người. Trong một thế giới khi mà mọi người đều đổ xô làm nghiên cứu, coi thường việc chiến đấu, thì chỉ có thụ là cố chấp theo đuổi con đường này từ nhỏ đến lớn, cuộc đời của thụ trước khi gặp công chỉ có chiến đấu, chiến đấu, và chiến đấu, việc này dường như đã trở thành tín ngưỡng. Nên khi thụ cắt đứt tuyến thể của mình nghĩa là thụ cũng tự tay cắt đứt con đường mình đã quyết tâm chọn, cũng từ bỏ tín ngưỡng của bản thân. Không những thế, khi không còn tuyến thể nữa, thụ cũng đã không còn khả năng ngửi lấy mùi của công, mặc dù đó là mùi hương mà thụ yêu nhất trên đời. Thụ cũng không có cách nào biết được trên người em có đang bị trộn lẫn với mùi tin tức tố của ai khác hay không, khi xung quanh em nhiều ong bướm như vậy. Với độ yêu công của thụ thì chúng ta có thể tự hiểu sự khó chịu và bất an này he ~ <br><br>Nhưng bỏ mặc tất cả những điều đó, thụ vẫn không hề hối hận, chưa từng chần chừ, thụ đã dứt khoát và quyết liệt đăng ký làm giải phẫu, cắt đứt hết mọi thứ của mình, chỉ giữ lại công, cho dù thụ biết rõ là làm như này cũng chưa chắc đã được công ghi nhận, hay có thể trở thành một ai đó của em, thụ cũng vẫn chỉ là một người theo đuổi bình thường trong bao người theo đuổi khác, chỉ có điều là thụ có thể an ủi và ôm lấy em mỗi khi em cần, mà thôi. <br><br>Chưa dừng lại ở đó, vì đã không thể chiến đấu, và quan trọng nhất là vì muốn chữa khỏi cho công, thụ đã đâm đầu vào nghiên cứu, đi vào con đường mà trước kia đã được nghe quá quá nhiều lời khuyên nhưng vẫn không thèm chọn. Và đúng là không hổ danh là thụ, bạn đã thật sự nghiên cứu ra được loại thuốc có thể chữa khỏi cho em. Đến khi tính chích cho em, nghe thấy em bất an, thụ còn tính chích thử cho mình trước để em an tâm - dù thụ chế thuốc này là dựa trên các thông số của cơ thể công, sẽ an toàn với công chứ chưa chắc đã an toàn với mình. <br><br>Với tất cả những gì thụ đã làm được, và cả tình yêu tới mức không biết nên nhận xét gì của thụ với bạn nhà mình, em chấm bạn này 10đ. Chị thấy từ đầu giờ em đâu có chê gì bạn đúng hông ~~ <br>Chắc kiểu này hợp gu em á.. <br><br>Nhma mấy đứa ong bướm của công thì em chê nha, chê mạnh luôn. Một đứa thì cứ như biến thái ấy, lộ rõ sự si mê.<br><br>tiếp ... cũng giúp được công vài chuyện, nhưng lại bị gia đình đè ép, nên cũng bỏ lỡ cơ hội được ôm em. Một đứa thì bị điên, eo ôi khiếp, em ghét thằng này dễ sợ, miệng thì lúc nào cũng nói yêu nhưng làm thì không thấy làm gì. Một "người ta" mang danh yêu, nhưng lại làm đủ mọi thứ chỉ để giữ em lại ở bên cạnh mình, sau này còn chơi trò bắt cóc nữa cơ, gớm ói. Còn một người thì sau này mới xuất hiện, dòm thì có vẻ đạo mạo đàng hoàng nhma vẫn cứ bủn bủn lmao thế nào ấy. Em ghét hết cả 4 luôn chời ơi (cũng hông nhớ là còn ai không vì ong bứm của bạn công nhà mình cũng nhiều lắmm).<br><br>Mà, bạn công trong truyện này S ngầm á chị :)))) <br>Em hông biết diễn tả sao nhưng mà cách bạn tương tác với cái mớ này và cả với thụ nữa đều giống dạy chó kiểu gì á :)))) đọc khá thú zị. Chỉ có điều là thụ ngoan hơn nên đỡ tốn thời gian ra dạy hơn thoi ~<br><br>Túm cái váy lại, bộ này nếu chỉ xét mqh giữa công - thụ thì em chấm 10đ. Còn có cái bầy kia vô thì tụt xuống còn 8 (đất diễn của cái đống đó cũng khả thi á chị, đọc mắc mợt)
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/5da93d0054b8084ed8b99d7c?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Kim chủ quá yêu ta làm sao bây giờ [ giới giải trí ]</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Sơn Thanh Nguyệt Bất Minh</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://docs.google.com/document/d/1978COzRodshe5jdITciRs9r36xjqi1uG/edit?usp=drive_link&ouid=114955081333407714067&rtpof=true&sd=true" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/5da93d0054b8084ed8b99d7c?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Kim chủ quá yêu ta làm sao bây giờ [ giới giải trí ]</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Sơn Thanh Nguyệt Bất Minh</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://docs.google.com/document/d/1978COzRodshe5jdITciRs9r36xjqi1uG/edit?usp=drive_link&ouid=114955081333407714067&rtpof=true&sd=true" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">chucongconvert</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Minh tinh công; kim chủ thụ, cường cường, ngược thụ, HE</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Nội dung: Công là tiểu minh tinh mới nổi, thụ là sếp tổng, công và thụ có mối quan hệ bao dưỡng (kim chủ thụ) đôi bên cùng có lợi. Họ nhanh chóng thành 1 cặp, chung sống, yêu nhau, làm đủ thứ chuyện mà tình nhân nào cũng làm. Nhưng đến 1 ngày, công đưa ra lời chia tay, trong khi thụ đã thực sự yêu công đến sâu đậm. Không cam lòng, thụ bắt trói nhốt công lại để công mãi mãi ở bên mình, gặp công hết sức quật cường vùng vẫy, tuyệt thực, cuối cùng là cắn lưỡi tự sát. Thụ chợt nhận ra cách yêu của mình đã quá sai, thụ chấp nhận thả công và bỏ 6 tháng đi chữa bệnh về tâm thần cho mình, sau đó dùng mọi cách tiếp cận lại công, truy công lại từ đầu, và quá trình này dài dằng dặc ko hề thiếu chông gai thử thách...<br><br>Cảm nhận: Tuy truyện nặng nề và cảm giác ngược, nhưng mình đọc khá sảng khoái, nhiều manh điểm cho sủng công. Nhất là việc thụ trả giá quá nhiều, kiểu công chỉ cần đứng yên và thụ cứ bước 1000 bước đến chỗ công, từ nấu ăn đến làm việc nhà đến cho tiền công xài 1 tay thụ đều cân tất. Càng về sau, mình càng mong công yêu thụ lại 1 ít, và quả thật công có yêu thụ (ở cuối truyện). Phải nói rằng thụ chọt trúng điểm G của mình kinh khủng, yêu công sâu đậm, lụy tình, yêu chết đi sống lại, có bao nhiêu đều cho công hết bấy nhiêu, và tình yêu ấy đến suốt truyện chỉ có tăng không giảm, ngay cả qua phiên ngoại cũng còn thấy thụ chật vật chăm lo cho công, sợ sệt đủ điều, làm tất cả chỉ mong lấy lòng công.<br><br>Manh điểm:<br><br>- Thụ truy công, sủng công, ngược thụ kha khá.<br><br>- Công đẹp nghiêng nước nghiêng thành, công không cần phải làm gì cả, lúc yêu thụ, chỉ cần ngồi yên tận hưởng, mọi thứ đều có thụ lo cho rồi.<br><br>Lôi điểm:<br><br>- Hoàn cảnh của công rất đau khổ, thuở nhỏ lớn lên trong cô nhi viện, bị hành hạ bắt nạt như cơm bữa, mẹ tự sát, phần lớn truyện công không tin vào tình yêu.<br><br>- Có 1 giai đoạn công bị mạng xã hội chà đạp kinh hoàng :(<br><br>- Sau khi đồng ý yêu thụ, công mềm như miếng bông gòn =)))))))), chấp nhận chờ thụ, rất dịu dàng ôn nhu với thụ.
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Minh tinh công; kim chủ thụ, cường cường, ngược thụ, HE</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Nội dung: Công là tiểu minh tinh mới nổi, thụ là sếp tổng, công và thụ có mối quan hệ bao dưỡng (kim chủ thụ) đôi bên cùng có lợi. Họ nhanh chóng thành 1 cặp, chung sống, yêu nhau, làm đủ thứ chuyện mà tình nhân nào cũng làm. Nhưng đến 1 ngày, công đưa ra lời chia tay, trong khi thụ đã thực sự yêu công đến sâu đậm. Không cam lòng, thụ bắt trói nhốt công lại để công mãi mãi ở bên mình, gặp công hết sức quật cường vùng vẫy, tuyệt thực, cuối cùng là cắn lưỡi tự sát. Thụ chợt nhận ra cách yêu của mình đã quá sai, thụ chấp nhận thả công và bỏ 6 tháng đi chữa bệnh về tâm thần cho mình, sau đó dùng mọi cách tiếp cận lại công, truy công lại từ đầu, và quá trình này dài dằng dặc ko hề thiếu chông gai thử thách...<br><br>Cảm nhận: Tuy truyện nặng nề và cảm giác ngược, nhưng mình đọc khá sảng khoái, nhiều manh điểm cho sủng công. Nhất là việc thụ trả giá quá nhiều, kiểu công chỉ cần đứng yên và thụ cứ bước 1000 bước đến chỗ công, từ nấu ăn đến làm việc nhà đến cho tiền công xài 1 tay thụ đều cân tất. Càng về sau, mình càng mong công yêu thụ lại 1 ít, và quả thật công có yêu thụ (ở cuối truyện). Phải nói rằng thụ chọt trúng điểm G của mình kinh khủng, yêu công sâu đậm, lụy tình, yêu chết đi sống lại, có bao nhiêu đều cho công hết bấy nhiêu, và tình yêu ấy đến suốt truyện chỉ có tăng không giảm, ngay cả qua phiên ngoại cũng còn thấy thụ chật vật chăm lo cho công, sợ sệt đủ điều, làm tất cả chỉ mong lấy lòng công.<br><br>Manh điểm:<br><br>- Thụ truy công, sủng công, ngược thụ kha khá.<br><br>- Công đẹp nghiêng nước nghiêng thành, công không cần phải làm gì cả, lúc yêu thụ, chỉ cần ngồi yên tận hưởng, mọi thứ đều có thụ lo cho rồi.<br><br>Lôi điểm:<br><br>- Hoàn cảnh của công rất đau khổ, thuở nhỏ lớn lên trong cô nhi viện, bị hành hạ bắt nạt như cơm bữa, mẹ tự sát, phần lớn truyện công không tin vào tình yêu.<br><br>- Có 1 giai đoạn công bị mạng xã hội chà đạp kinh hoàng :(<br><br>- Sau khi đồng ý yêu thụ, công mềm như miếng bông gòn =)))))))), chấp nhận chờ thụ, rất dịu dàng ôn nhu với thụ.
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/62f1e16454b8086be1be7c93?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Cai nghiện phản ứng</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Lmogen</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://docs.google.com/document/d/11Qu33CeH2U46F7_Z1nrM_N6XaRvcoel0/edit?usp=drive_link&ouid=114955081333407714067&rtpof=true&sd=true" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/62f1e16454b8086be1be7c93?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Cai nghiện phản ứng</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Lmogen</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://docs.google.com/document/d/11Qu33CeH2U46F7_Z1nrM_N6XaRvcoel0/edit?usp=drive_link&ouid=114955081333407714067&rtpof=true&sd=true" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Hắc thiết bạch mỹ cường thảm công ＆ ẩn nhẫn si tình bị nghẹn hư điên phê thụ. Thụ sủng công - Thụ truy công - HE - Giới giải trí - Gương vỡ lại lành - Mỹ cường</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Em đọc xong òi, rì viu ơ của chị lại đến để rì viu cho chị đâyy<br><br>Đúng là ký ức của em không sai, em không thích bộ này :")) <br><br>Lúc trước em còn cảm thấy bộ này thụ thảm, cũng thương công nhiều, cũng miễn miễn cưỡng cưỡng, nhma hôm nay đọc lại thì thấy bộ này đã không đủ để đáp ứng cái gu hiện tại cụa em nữa :"))<br><br>Bạn công của chúng ta rất là thảm, cha không thương, mẹ không yêu, ngay cả sự sinh ra của bạn cũng chỉ là một biến cố, chẳng qua là vì không thể phá bỏ, chẳng qua là sau khi giám định, biết bạn là con ruột của cha bạn, nên bạn mới được giữ lại mà thôi. Cơ mà nói giữ lại, cũng được có vài năm, sau đó mẹ bạn giết chết cha của bạn, rồi tự sát, bạn cũng lại bị bỏ lại một mình, bơ vơ không nơi nương tựa. <br><br>Sau đó anh nhà chúng ta được đưa vào cô nhi viện, tại đây thì bạn gặp được thụ, thụ nhỏ tuổi hơn bạn, từ nhỏ đã dính bạn rồi, bạn nhìn thụ cứ như nhìn một con cẩu zậy, chó con, nên bạn cũng mềm lòng. 13 năm dài đằng đẵng, hai người ở cùng với nhau, cùng nhau làm bạn, hai người là người hiểu rõ đối phương nhất, bạn công sau khi biết thụ thích mình cũng tiếp nhận rất nhanh, vì bạn mềm lòng, vì bạn nghĩ, ai biết đâu - có khi nào bạn thật sự có thể dựa vào thụ, thì sao.<br><br>Nhưng mà mọi ảo tưởng đều bị đánh nát bởi một cái hợp đồng, lúc ấy hai người có làm một ban nhạc, có người trong giới nhìn thấy, nhưng chỉ có thể ký với một người. Và cho dù thụ vốn cũng muốn để lại cơ hội này cho công, thụ vốn không cần cái gì, chỉ cần có công bên cạnh là đủ; cho dù công cũng biết rõ thụ sẽ nhường cho mình, nhưng công vẫn dứt áo rời đi. Có lẽ nguyên nhân quan trọng nhất vẫn là sau bấy nhiêu năm, công vẫn không thể bị đả động đi, con chim này đến cuối cùng vẫn là muốn bay về trời cao.<br><br>7 năm sau, hai người gặp lại. Lúc này bạn công nhà mình bị hại, tin đồn bay đầy trời, bạn lại còn chẳng có chức cũng chẳng có quyền, nên cái gì cũng không thể làm được; thế nên, thụ đi đến, và nói muốn giúp công. Cái giá phải trả là công về làm ở công ty thụ, cái giá lớn hơn nữa phải trả là bạn phải chịu đựng một con tró điên đã hoàn toàn hắc hoá, cũng là thụ. <br><br>Tới đoạn em khó chẹo rồi đây :vv <br>Như em đã nói, em không thích thụ thô bạo với công, mặc kệ là dưới giường hay trên giường, mặc kệ là vì lý do nào. Nên bộ này lúc thụ gặp mặt công sau 7 năm, thụ cưỡng ép công 2 lần. Lần 1 là đùi giao + đánh mông (ẻm nói ẻm bị đau 😔) + tề cam khi chưa mở rộng đủ (thụ máo chảy thành sông, còn ẻm thì lại đau, nhma ẻm đấm thụ được một cái, cũng an ủi an ủi 😔). Lần 2 là khẩu giao, nhma vẫn là cưỡng ép. Sau đó trong lòng thụ có hối hận đồ đó, cũng xin lõi đồ đó, nhma công cũng k làm gì, ẻm còn dự định là chỉ lợi dụng thụ thôi, rồi sau này cướp tiền chạy đến Tây Tạng, Tân Cương đồ đó, nhma chưa kịp cướp, chưa kịp lợi dụng thì ẻm động lòng cmnr 😔 <br><br>Kết cục là ẻm vẫn là chạy đi đến những nơi mà ẻm muốn đi, nhma trước đó ẻm còn hứa với thụ là sẽ trở về (và ẻm trở về thật 😔), và cuộc hành trình này của ẻm là để dùng những ký ức tốt lành của hiện tại, chữa lành lấy những đớn đau khi ấu thơ của chính mình. Để xem coi mình có thể bắt đầu lại với thụ được hay không. Em cũng hông khoái tình tiết này lắm, em muốn thụ phải cho công thấy mình đủ để ôm lấy mọi tổn thương của công, vì thế nên bạn lựa chọn dừng lại vì thụ, chứ hông phải tự mình giải quyết lấy mọi thứ như này.. <br><br>Em xong òi ó ạ, xincamon chị zì bản full nhaaaa. Đọc bản thanh thủy chắc đỡ chíu khọ hơn vì missed mất mấy cái khúc thụ phát điên xxx công á chị. Với lại, tình cảm của bộ này cũng kiểu thụ >>>>>>>>><<công ấy, trừ mấy cái cục lôi cá nhân của em ra thì... ờm... chắc cũng miễn cưỡng...
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Hắc thiết bạch mỹ cường thảm công ＆ ẩn nhẫn si tình bị nghẹn hư điên phê thụ. Thụ sủng công - Thụ truy công - HE - Giới giải trí - Gương vỡ lại lành - Mỹ cường</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Em đọc xong òi, rì viu ơ của chị lại đến để rì viu cho chị đâyy<br><br>Đúng là ký ức của em không sai, em không thích bộ này :")) <br><br>Lúc trước em còn cảm thấy bộ này thụ thảm, cũng thương công nhiều, cũng miễn miễn cưỡng cưỡng, nhma hôm nay đọc lại thì thấy bộ này đã không đủ để đáp ứng cái gu hiện tại cụa em nữa :"))<br><br>Bạn công của chúng ta rất là thảm, cha không thương, mẹ không yêu, ngay cả sự sinh ra của bạn cũng chỉ là một biến cố, chẳng qua là vì không thể phá bỏ, chẳng qua là sau khi giám định, biết bạn là con ruột của cha bạn, nên bạn mới được giữ lại mà thôi. Cơ mà nói giữ lại, cũng được có vài năm, sau đó mẹ bạn giết chết cha của bạn, rồi tự sát, bạn cũng lại bị bỏ lại một mình, bơ vơ không nơi nương tựa. <br><br>Sau đó anh nhà chúng ta được đưa vào cô nhi viện, tại đây thì bạn gặp được thụ, thụ nhỏ tuổi hơn bạn, từ nhỏ đã dính bạn rồi, bạn nhìn thụ cứ như nhìn một con cẩu zậy, chó con, nên bạn cũng mềm lòng. 13 năm dài đằng đẵng, hai người ở cùng với nhau, cùng nhau làm bạn, hai người là người hiểu rõ đối phương nhất, bạn công sau khi biết thụ thích mình cũng tiếp nhận rất nhanh, vì bạn mềm lòng, vì bạn nghĩ, ai biết đâu - có khi nào bạn thật sự có thể dựa vào thụ, thì sao.<br><br>Nhưng mà mọi ảo tưởng đều bị đánh nát bởi một cái hợp đồng, lúc ấy hai người có làm một ban nhạc, có người trong giới nhìn thấy, nhưng chỉ có thể ký với một người. Và cho dù thụ vốn cũng muốn để lại cơ hội này cho công, thụ vốn không cần cái gì, chỉ cần có công bên cạnh là đủ; cho dù công cũng biết rõ thụ sẽ nhường cho mình, nhưng công vẫn dứt áo rời đi. Có lẽ nguyên nhân quan trọng nhất vẫn là sau bấy nhiêu năm, công vẫn không thể bị đả động đi, con chim này đến cuối cùng vẫn là muốn bay về trời cao.<br><br>7 năm sau, hai người gặp lại. Lúc này bạn công nhà mình bị hại, tin đồn bay đầy trời, bạn lại còn chẳng có chức cũng chẳng có quyền, nên cái gì cũng không thể làm được; thế nên, thụ đi đến, và nói muốn giúp công. Cái giá phải trả là công về làm ở công ty thụ, cái giá lớn hơn nữa phải trả là bạn phải chịu đựng một con tró điên đã hoàn toàn hắc hoá, cũng là thụ. <br><br>Tới đoạn em khó chẹo rồi đây :vv <br>Như em đã nói, em không thích thụ thô bạo với công, mặc kệ là dưới giường hay trên giường, mặc kệ là vì lý do nào. Nên bộ này lúc thụ gặp mặt công sau 7 năm, thụ cưỡng ép công 2 lần. Lần 1 là đùi giao + đánh mông (ẻm nói ẻm bị đau 😔) + tề cam khi chưa mở rộng đủ (thụ máo chảy thành sông, còn ẻm thì lại đau, nhma ẻm đấm thụ được một cái, cũng an ủi an ủi 😔). Lần 2 là khẩu giao, nhma vẫn là cưỡng ép. Sau đó trong lòng thụ có hối hận đồ đó, cũng xin lõi đồ đó, nhma công cũng k làm gì, ẻm còn dự định là chỉ lợi dụng thụ thôi, rồi sau này cướp tiền chạy đến Tây Tạng, Tân Cương đồ đó, nhma chưa kịp cướp, chưa kịp lợi dụng thì ẻm động lòng cmnr 😔 <br><br>Kết cục là ẻm vẫn là chạy đi đến những nơi mà ẻm muốn đi, nhma trước đó ẻm còn hứa với thụ là sẽ trở về (và ẻm trở về thật 😔), và cuộc hành trình này của ẻm là để dùng những ký ức tốt lành của hiện tại, chữa lành lấy những đớn đau khi ấu thơ của chính mình. Để xem coi mình có thể bắt đầu lại với thụ được hay không. Em cũng hông khoái tình tiết này lắm, em muốn thụ phải cho công thấy mình đủ để ôm lấy mọi tổn thương của công, vì thế nên bạn lựa chọn dừng lại vì thụ, chứ hông phải tự mình giải quyết lấy mọi thứ như này.. <br><br>Em xong òi ó ạ, xincamon chị zì bản full nhaaaa. Đọc bản thanh thủy chắc đỡ chíu khọ hơn vì missed mất mấy cái khúc thụ phát điên xxx công á chị. Với lại, tình cảm của bộ này cũng kiểu thụ >>>>>>>>><<công ấy, trừ mấy cái cục lôi cá nhân của em ra thì... ờm... chắc cũng miễn cưỡng...
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Thất Niên</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Tuế Mộ Lục Sơ</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://drive.google.com/drive/u/1/folders/1EreKXb0bTPWW2nvIyw4cZSSSjruYc6if" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Thất Niên</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Tuế Mộ Lục Sơ</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://drive.google.com/drive/u/1/folders/1EreKXb0bTPWW2nvIyw4cZSSSjruYc6if" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Văn nhân suy nhược công x Tinh anh mạnh mẽ cường thụ, không đổi thụ, HE</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Mới đọc tầm vài chương đầu là lông mày em đã skin ship ròi, vừa đọc mà vừa phải kiềm chế con thú trong người mình. Mở đầu truyện là thụ tìm đến công, lúc này ẻm đang bệnh, ẻm vừa nói chia tay, cũng vừa dọn ra ngoài. Không nhớ rõ chi tiết nhma thông qua đoạn đối thoại của thụ với công, em cảm thấy thụ rất trớt trớt, rất không để tâm, rất hay "tưởng là" như nào ấy.<br><br>Thụ "tưởng là" do công đang bị bệnh nên ấu trĩ mà không muốn giao tiếp với thụ; "tưởng là" chỉ là công giận dỗi trong nhất thời nên mới nói chia tay; "tưởng là" công dọn ra ngoài là vì công đã hết yêu mình, cho dù ẻm đã giải thích rõ ràng, cho dù ẻm đã nói ẻm dọn ra ngoài là vì nghĩ cho thụ, k muốn làm xáo trộn giờ giấc sinh hoạt của thụ; "tưởng là" chỉ đơn giản là ra ngoài ăn vài bữa cơm với cùng một người thôi thì có gì đâu, cho dù thụ biết rõ người này có tình cảm với mình; "tưởng là" công sẽ thích thụ văn nhã trưởng thành trước mặt mình, nên vẫn luôn giả vờ trước mặt công. <br><br>Quá nhiều cái "tưởng là", trong khi thụ đã yêu công 7 năm, chưa kể thời gian làm bạn và theo đuổi (nếu có). Đáng lẽ, người phải hiểu công nhất, phải là thụ. <br><br>Thụ còn thừa nhận mình đã trút bỏ năng lượng tiêu cực trong công việc lên công khi hai người cãi nhau; thụ còn bỏ đi sau khi cãi vã, ra ngoài tình cờ gặp cái - người - mà - thụ - biết - rõ - là - thích - mình - ấy thì cũng oke đi ăn luôn 😃??<br><br>Chưa kể, càng đọc em lại càng cảm thấy thụ thật sự không để tâm tới công một chút nào. Công là nhà văn, xuất bản một đống sách, nhưng trong từng ấy năm thụ chưa từng đọc qua dù chỉ là một cuốn, đến khi chia tay thì mới mở ra đọc. Để làm gì, lúc có không biết trân trọng rồi lúc mất đi thì tiếc nuối à? <br><br>Lúc công đi ký tặng sách, bạn trai mới của công đến xếp hàng (bạn này cũng simp công lắm, đọc khá đáng yêu), lúc bạn này tính bày tỏ cảm xúc với công, nói thích ẻm, thụ đứng phía xa còn khinh bỉ, kiểu "nói những thứ này trước mặt nhiều người như vậy sẽ làm công cảm thấy nan kham" - trong khi sự thật là ẻm đã cười rất tươi, đã rất vui vẻ khi nhận được lời "tỏ tình" đó. Là yêu nhau 7 năm chưa? <br><br>Lúc công đồng ý quen bạn mới, ẻm được bản ôm vào lòng, lúc này ẻm đã nghĩ "thì ra được ôm có thể hạnh phúc như này" - rốt cuộc đã bao lâu ẻm không được ôm thì mới có thể "vỡ lẽ" ra như thế? Là có thật sự yêu đương không? <br><br>Sau khi chia tay thụ mặt dày mày dạn đến gặp công, bị ẻm đuổi đi còn kiểu "không yêu cũng được, ta có thể làm chó của ngươi" - lúc này em kiểu ???????, là sao má ơi, thì ra trong đầu của thụ, công là loại người có thể dễ dàng mà lên giường với ngkhac, lên giường với bạn trai cũ của mình à???? Và đúng luôn, thụ bị tát một cái, em dừa lòng em lắm. <br><br>Em đọc chắc được mười mấy chương là cao, nên tổng quan quánh giá chỉ là ngược thụ oke, em đọc em thấy thoả mãn lắm. Nhma để người như này được ôm lấy công một lần nữa thì em chê :))) không có tư cách, cũng giống như câu thơ mà ban đầu tác giả viết đó, đại ý là, nước đã đổ đi thì còn mong cầu được hốt lại sao? Câu trả lời của em là không, vì người muốn hốt lại không xứng, em trê. Vậy nên em drop mất òi :")))
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Văn nhân suy nhược công x Tinh anh mạnh mẽ cường thụ, không đổi thụ, HE</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Mới đọc tầm vài chương đầu là lông mày em đã skin ship ròi, vừa đọc mà vừa phải kiềm chế con thú trong người mình. Mở đầu truyện là thụ tìm đến công, lúc này ẻm đang bệnh, ẻm vừa nói chia tay, cũng vừa dọn ra ngoài. Không nhớ rõ chi tiết nhma thông qua đoạn đối thoại của thụ với công, em cảm thấy thụ rất trớt trớt, rất không để tâm, rất hay "tưởng là" như nào ấy.<br><br>Thụ "tưởng là" do công đang bị bệnh nên ấu trĩ mà không muốn giao tiếp với thụ; "tưởng là" chỉ là công giận dỗi trong nhất thời nên mới nói chia tay; "tưởng là" công dọn ra ngoài là vì công đã hết yêu mình, cho dù ẻm đã giải thích rõ ràng, cho dù ẻm đã nói ẻm dọn ra ngoài là vì nghĩ cho thụ, k muốn làm xáo trộn giờ giấc sinh hoạt của thụ; "tưởng là" chỉ đơn giản là ra ngoài ăn vài bữa cơm với cùng một người thôi thì có gì đâu, cho dù thụ biết rõ người này có tình cảm với mình; "tưởng là" công sẽ thích thụ văn nhã trưởng thành trước mặt mình, nên vẫn luôn giả vờ trước mặt công. <br><br>Quá nhiều cái "tưởng là", trong khi thụ đã yêu công 7 năm, chưa kể thời gian làm bạn và theo đuổi (nếu có). Đáng lẽ, người phải hiểu công nhất, phải là thụ. <br><br>Thụ còn thừa nhận mình đã trút bỏ năng lượng tiêu cực trong công việc lên công khi hai người cãi nhau; thụ còn bỏ đi sau khi cãi vã, ra ngoài tình cờ gặp cái - người - mà - thụ - biết - rõ - là - thích - mình - ấy thì cũng oke đi ăn luôn 😃??<br><br>Chưa kể, càng đọc em lại càng cảm thấy thụ thật sự không để tâm tới công một chút nào. Công là nhà văn, xuất bản một đống sách, nhưng trong từng ấy năm thụ chưa từng đọc qua dù chỉ là một cuốn, đến khi chia tay thì mới mở ra đọc. Để làm gì, lúc có không biết trân trọng rồi lúc mất đi thì tiếc nuối à? <br><br>Lúc công đi ký tặng sách, bạn trai mới của công đến xếp hàng (bạn này cũng simp công lắm, đọc khá đáng yêu), lúc bạn này tính bày tỏ cảm xúc với công, nói thích ẻm, thụ đứng phía xa còn khinh bỉ, kiểu "nói những thứ này trước mặt nhiều người như vậy sẽ làm công cảm thấy nan kham" - trong khi sự thật là ẻm đã cười rất tươi, đã rất vui vẻ khi nhận được lời "tỏ tình" đó. Là yêu nhau 7 năm chưa? <br><br>Lúc công đồng ý quen bạn mới, ẻm được bản ôm vào lòng, lúc này ẻm đã nghĩ "thì ra được ôm có thể hạnh phúc như này" - rốt cuộc đã bao lâu ẻm không được ôm thì mới có thể "vỡ lẽ" ra như thế? Là có thật sự yêu đương không? <br><br>Sau khi chia tay thụ mặt dày mày dạn đến gặp công, bị ẻm đuổi đi còn kiểu "không yêu cũng được, ta có thể làm chó của ngươi" - lúc này em kiểu ???????, là sao má ơi, thì ra trong đầu của thụ, công là loại người có thể dễ dàng mà lên giường với ngkhac, lên giường với bạn trai cũ của mình à???? Và đúng luôn, thụ bị tát một cái, em dừa lòng em lắm. <br><br>Em đọc chắc được mười mấy chương là cao, nên tổng quan quánh giá chỉ là ngược thụ oke, em đọc em thấy thoả mãn lắm. Nhma để người như này được ôm lấy công một lần nữa thì em chê :))) không có tư cách, cũng giống như câu thơ mà ban đầu tác giả viết đó, đại ý là, nước đã đổ đi thì còn mong cầu được hốt lại sao? Câu trả lời của em là không, vì người muốn hốt lại không xứng, em trê. Vậy nên em drop mất òi :")))
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5Ubxf_nMOkh2z1lc0prkoVQ0zAsxhFORR95oNY_RcAg&s=10" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Bẫy tình đảo ngược </h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> ....</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://drive.google.com/drive/mobile/folders/1oa7oUEelaEpaVW7PiB1nV6c3ium2cdbx?fbclid=IwdGRjcATE1VdjbGNrBMTVSmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABHg9rZlevMc2aE4zADOvVMam-ZDpEUUg2maHNmK0nnrafuLBu1y1Blpp3Tb5a_aem_S1JGuwuSC5AmabCZd-Aqhg" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ </span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5Ubxf_nMOkh2z1lc0prkoVQ0zAsxhFORR95oNY_RcAg&s=10" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Bẫy tình đảo ngược </h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> ....</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://drive.google.com/drive/mobile/folders/1oa7oUEelaEpaVW7PiB1nV6c3ium2cdbx?fbclid=IwdGRjcATE1VdjbGNrBMTVSmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABHg9rZlevMc2aE4zADOvVMam-ZDpEUUg2maHNmK0nnrafuLBu1y1Blpp3Tb5a_aem_S1JGuwuSC5AmabCZd-Aqhg" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ </span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Hoàn, thụ truy công, thụ sủng công.</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Em cảm thấy em quá là dễ dãi, mặc dù 2/3 đầu truyện em còn không thích thụ lắm, thế mà sau này khi thụ ổn áp hơn rồi em lại cảm thấy mlem mlem TvT <br><br>Ban đầu đọc văn án em còn nghĩ đọc bộ này em sẽ xót thụ, nhưng không, em vẫn xót công, như mọi khi. Cuộc đời anh là một bi kịch rối ren không biết phải gỡ từ đâu, bi kịch này bắt nguồn từ mẹ của anh, cũng bắt nguồn từ cha của thụ. Nói một cách khái quát thì anh bị bắt về (thật sự bắt về theo nghĩa đen) là vì thụ, anh bị ép phải xa rời gia đình, đi đến một nơi không quen biết ai, không ai yêu không ai thương là vì thụ, chỉ vì thụ muốn có một người anh. Nhưng đọc hết truyện thì cũng biết rằng nếu như anh không bị bắt đi, thì có lẽ cuộc đời anh sẽ còn nát hơn như này, cũng sẽ không thể bình yên như đoạn cuối câu chuyện, vậy nên em ghét mẹ của ảnh lắm, vì một người con mà làm khổ hết hai người con khác. Anh nhà còn được cứu rỗi chứ không biết là em của ảnh sau này sẽ ra sao nữa 😔<br><br>Anh nhà chúng ta khổ thật sự, 2/3 đầu truyện em đọc mà còn ngộp. Anh một lòng muốn tìm kiếm người nhà của mình, nhưng mà "người nhà" của anh lại chưa từng hối hận vì đã bán anh đi, không có người nào thương ảnh, vậy nên lúc này ảnh dường như chỉ dựa dẫm vào thụ, nghĩ chỉ có thụ là cần mình. Vừa đau khổ vụ "người nhà" xong thì ông bô của thụ lại ép ảnh ra nước ngoài để trợ giúp cho đứa con khác của ổng, anh nhà phải dùng những từ ngữ tàn nhẫn nhất để cắt đứt mối liên hệ với thụ - người mà duy nhất anh có lúc này, èooo khúc này em đã buồn nhiều nhiều lắm 😔<br><br>Anh nhà còn bị tát, hẳn 2 lần. Lần 1 là hồi còn nhỏ, thụ vì muốn lượm vỏ sò để cmsn anh nên mò ra ngoài biển, mẹ thụ biết nên đánh anh nhà, đó cũng là lúc anh chân chính biết được căn nhà này không phải là nhà của ảnh. Lần 2 là lúc ông bô của thụ ép ảnh xuất ngoại, anh nhà biết ổng còn có con riêng nên xót thụ, bênh thụ, bị ổng đánh (chíu khọ chíu khọ). Bonus khúc đầu thụ thật sự là luyến ái não, chỉ muốn bám dính anh, làm rất nhiều việc làm anh nổi khùng vì muốn dính anh, công ty công tác gì đều không thèm quan tâm, tìm người nhà cho anh cũng là dùng tiền dùng quyền của ông bô, nên lúc anh bị ép xuất ngoại thụ cũng không làm được gì, nên ban đầu cái "sủng" của thụ hổng có hợp gu iem, mặc dù thụ có yêu công nhiều, cũng giúp được ảnh sương sương. Thụ còn khóc nhiều nữa chứ, thật sự em không racist thụ khóc, nhma khóc như này là hơi bị nhiều quá ròi ó pạn, đôi mắt như cái vòi nước vậy, còn vừa khóc vừa dãy cơ, xợ ơi xợ. Được cái khúc anh nhà xuất ngoại về thì ok hơn ròi, thụ tiếp quản cty, có thực lực hơn, trưởng thành hơn, cũng có đủ sức mạnh để yêu anh hơn. Cơ mà khúc này anh nhà mềm xèo òi, ảnh có chống cự tí tẹo nào đâu, thụ sướng gần chớt 😔 Ấn tượng nhất về bạn này chắc là niềm tin và tình yêu bất di bất dịch mà bạn có với anh nhà đi, bạn chưa từng nghi ngờ, chưa từng chất vấn, chưa từng cãi lời, chưa từng đòi hỏi, anh cho gì thì bạn nhận nấy, anh không cho thì bạn cứ bám theo anh thế thôi, khá niche.<br><br>Cincamon chị vì một bộ truyện ngon nghẻ như này ạ, iu iu chị :33
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Hoàn, thụ truy công, thụ sủng công.</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Em cảm thấy em quá là dễ dãi, mặc dù 2/3 đầu truyện em còn không thích thụ lắm, thế mà sau này khi thụ ổn áp hơn rồi em lại cảm thấy mlem mlem TvT <br><br>Ban đầu đọc văn án em còn nghĩ đọc bộ này em sẽ xót thụ, nhưng không, em vẫn xót công, như mọi khi. Cuộc đời anh là một bi kịch rối ren không biết phải gỡ từ đâu, bi kịch này bắt nguồn từ mẹ của anh, cũng bắt nguồn từ cha của thụ. Nói một cách khái quát thì anh bị bắt về (thật sự bắt về theo nghĩa đen) là vì thụ, anh bị ép phải xa rời gia đình, đi đến một nơi không quen biết ai, không ai yêu không ai thương là vì thụ, chỉ vì thụ muốn có một người anh. Nhưng đọc hết truyện thì cũng biết rằng nếu như anh không bị bắt đi, thì có lẽ cuộc đời anh sẽ còn nát hơn như này, cũng sẽ không thể bình yên như đoạn cuối câu chuyện, vậy nên em ghét mẹ của ảnh lắm, vì một người con mà làm khổ hết hai người con khác. Anh nhà còn được cứu rỗi chứ không biết là em của ảnh sau này sẽ ra sao nữa 😔<br><br>Anh nhà chúng ta khổ thật sự, 2/3 đầu truyện em đọc mà còn ngộp. Anh một lòng muốn tìm kiếm người nhà của mình, nhưng mà "người nhà" của anh lại chưa từng hối hận vì đã bán anh đi, không có người nào thương ảnh, vậy nên lúc này ảnh dường như chỉ dựa dẫm vào thụ, nghĩ chỉ có thụ là cần mình. Vừa đau khổ vụ "người nhà" xong thì ông bô của thụ lại ép ảnh ra nước ngoài để trợ giúp cho đứa con khác của ổng, anh nhà phải dùng những từ ngữ tàn nhẫn nhất để cắt đứt mối liên hệ với thụ - người mà duy nhất anh có lúc này, èooo khúc này em đã buồn nhiều nhiều lắm 😔<br><br>Anh nhà còn bị tát, hẳn 2 lần. Lần 1 là hồi còn nhỏ, thụ vì muốn lượm vỏ sò để cmsn anh nên mò ra ngoài biển, mẹ thụ biết nên đánh anh nhà, đó cũng là lúc anh chân chính biết được căn nhà này không phải là nhà của ảnh. Lần 2 là lúc ông bô của thụ ép ảnh xuất ngoại, anh nhà biết ổng còn có con riêng nên xót thụ, bênh thụ, bị ổng đánh (chíu khọ chíu khọ). Bonus khúc đầu thụ thật sự là luyến ái não, chỉ muốn bám dính anh, làm rất nhiều việc làm anh nổi khùng vì muốn dính anh, công ty công tác gì đều không thèm quan tâm, tìm người nhà cho anh cũng là dùng tiền dùng quyền của ông bô, nên lúc anh bị ép xuất ngoại thụ cũng không làm được gì, nên ban đầu cái "sủng" của thụ hổng có hợp gu iem, mặc dù thụ có yêu công nhiều, cũng giúp được ảnh sương sương. Thụ còn khóc nhiều nữa chứ, thật sự em không racist thụ khóc, nhma khóc như này là hơi bị nhiều quá ròi ó pạn, đôi mắt như cái vòi nước vậy, còn vừa khóc vừa dãy cơ, xợ ơi xợ. Được cái khúc anh nhà xuất ngoại về thì ok hơn ròi, thụ tiếp quản cty, có thực lực hơn, trưởng thành hơn, cũng có đủ sức mạnh để yêu anh hơn. Cơ mà khúc này anh nhà mềm xèo òi, ảnh có chống cự tí tẹo nào đâu, thụ sướng gần chớt 😔 Ấn tượng nhất về bạn này chắc là niềm tin và tình yêu bất di bất dịch mà bạn có với anh nhà đi, bạn chưa từng nghi ngờ, chưa từng chất vấn, chưa từng cãi lời, chưa từng đòi hỏi, anh cho gì thì bạn nhận nấy, anh không cho thì bạn cứ bám theo anh thế thôi, khá niche.<br><br>Cincamon chị vì một bộ truyện ngon nghẻ như này ạ, iu iu chị :33
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/62c856a854b808041985e1fc?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Thiên vị</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Nguyên Cửu An</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/thien-vi-YshWPmHe7FS1bPZE#!" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ </span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/62c856a854b808041985e1fc?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Thiên vị</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Nguyên Cửu An</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/thien-vi-YshWPmHe7FS1bPZE#!" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ </span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Hoàn, thụ truy công, thụ sủng công, đoàn sủng công. </div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Quánh giá tổng quan là một bộ truyện rất là đáng yêu, rất là chữa lành, rất là tích cực. Thích hợp lôi ra đọc khi tâm trạng không tốt hoặc vào những ngày mưa gió trở trời :)))) <br><br>Công đáng yêu lắm, ẻm tên là Đào Gia Ngôn. Mặc dù họ Đào này với quả đào chắc là đọc giống chứ nghĩa thì khác, nhưng mà tôi vẫn không nhịn được mà liên tưởng ẻm với loại trái cây này. Thơm ngát, ngọt lành, lại tươi mát; chỉ cần ngửi một lần là sẽ nhớ mãi không quên. Và đúng thật, thụ đã thật sự vừa nhìn thấy là đã yêu.<br><<Không thể dùng từ "gặp", vì lần đầu tiên "gặp gỡ", là chỉ có thụ nhìn thấy em ~>> <br><br>Trước khi gặp em cuộc đời của thụ là lửng lơ vô định, không có điểm neo giữ, cũng không có đường để đi. Xung quanh hắn giống như bịt kín một tầng sương mù, hắn không nhìn thấy người khác, người khác cũng không có cách nào nhìn thấy hắn, cho đến khi, thụ gặp em. Một nam hài với đôi mắt rũ tự nhiên, lông mi vừa cong lại vừa dài, hàm răng bên trái có một chiếc răng nanh, cười lên vô cùng xinh đẹp. Thụ vừa thấy em, liền đã định sẵn sẽ thích em, yêu em, sẽ đối với em nhất kiến chung tình. Hẳn nửa tháng sau mới nghe lại giọng nói của em mà thụ vẫn nhận ra là đủ hiểu :)))))  <br><br>Hai nhóc con này ở bên nhau đáng yêu lắm, không yêu đương không mập mờ gì cũng đủ đáng yêu rồi. <br><br>Một người thì xinh đẹp rạng rỡ lại tươi sống, cả người giống như phát sáng lên, vốn dĩ được lớn lên trong tình yêu thương nên em rất tự nhiên mà nhận lấy hảo ý của người khác, được người khác khen thì sẽ cười một cái rồi lại chân thành cảm tạ, còn khen ngược lại người ta nữa chứ. Cảm giác em từ đầu đến cuối vẫn luôn được đắm mình dưới ánh mặt trời, chính mình cũng toả ra nhiệt lượng để sưởi ấm cho mọi người xung quanh. Em học giỏi lắm, thể dục thể thao cũng không thua ai, còn biết võ nữa nha; em còn biết đánh đàn nè, hát cũng hay nữa, và, em cực kỳ, cực kỳ, cực kỳ xinh đẹp - là một em bé hỗn huyết đó. <br><br>Người còn lại thì soái, không rõ là soái như nào nhma ai gặp cũng sẽ khen soái :)))) <br>Từ đầu tới cuối tâm đều trường trật thụ :))))))) <br>Đối xử với em rất tốt, rất dụng tâm, thật sự là nâng ở trong lòng bàn tay, cẩn thận nâng niu mà che chở, muốn đưa tất cả mọi thứ tốt đẹp trên thế giới này cho bé con của hắn. Với em thụ lúc nào cũng dịu dàng, nói chuyện sẽ tự động hạ tông giọng xuống, chuyện gì cũng sẽ hỏi em trước, tôn trọng ý nguyện của em, chưa từng hung em một lần nào. Cách yêu của thụ thật sự quá hợp ý tôy luôn ấy, +1 favourite ✨✨<br><br>Ngoài 2 nvc của chúng ta ra thì bộ này còn có nhiều nvp hay ho khác nữa. Ai cũng đều có điểm đặc biệt của mình, rất thích đám bạn của công (ban đầu là của thụ :vv), tình bạn rất thuần khiết, không có bốc mùi gay một chút nào, đọc cười vl, đúng kiểu tình bạn hồi c3, ngu ngok ngây thơ. Mấy nv nữ trong truyện cũng được xây dựng rất đặc biệt, tôy thấy họ ngầu cực kỳ; mẹ của công một thân một mình nuôi lớn 2 đứa con, còn tự mình thành lập công ty, tự mình đi lên đỉnh cao của một ngành nghề; em gái công học mấy môn KHTN rất giỏi, luôn nằm trong top 5 toàn khối, tính cách hào sảng thân thiện, rất mạnh mẽ.<br><br>Tổng kết thì bộ này là chủ thụ, góc nhìn của thụ, nên bao nhiêu cái simp của thụ đều lộ ra hết, đọc thấy rõ cực kỳ. Với một người đọc truyện sc thì nhiều nhma toàn chủ công như toy thì bộ này thú zị mới mẻ lắm. Khá niche...
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Hoàn, thụ truy công, thụ sủng công, đoàn sủng công. </div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Quánh giá tổng quan là một bộ truyện rất là đáng yêu, rất là chữa lành, rất là tích cực. Thích hợp lôi ra đọc khi tâm trạng không tốt hoặc vào những ngày mưa gió trở trời :)))) <br><br>Công đáng yêu lắm, ẻm tên là Đào Gia Ngôn. Mặc dù họ Đào này với quả đào chắc là đọc giống chứ nghĩa thì khác, nhưng mà tôi vẫn không nhịn được mà liên tưởng ẻm với loại trái cây này. Thơm ngát, ngọt lành, lại tươi mát; chỉ cần ngửi một lần là sẽ nhớ mãi không quên. Và đúng thật, thụ đã thật sự vừa nhìn thấy là đã yêu.<br><<Không thể dùng từ "gặp", vì lần đầu tiên "gặp gỡ", là chỉ có thụ nhìn thấy em ~>> <br><br>Trước khi gặp em cuộc đời của thụ là lửng lơ vô định, không có điểm neo giữ, cũng không có đường để đi. Xung quanh hắn giống như bịt kín một tầng sương mù, hắn không nhìn thấy người khác, người khác cũng không có cách nào nhìn thấy hắn, cho đến khi, thụ gặp em. Một nam hài với đôi mắt rũ tự nhiên, lông mi vừa cong lại vừa dài, hàm răng bên trái có một chiếc răng nanh, cười lên vô cùng xinh đẹp. Thụ vừa thấy em, liền đã định sẵn sẽ thích em, yêu em, sẽ đối với em nhất kiến chung tình. Hẳn nửa tháng sau mới nghe lại giọng nói của em mà thụ vẫn nhận ra là đủ hiểu :)))))  <br><br>Hai nhóc con này ở bên nhau đáng yêu lắm, không yêu đương không mập mờ gì cũng đủ đáng yêu rồi. <br><br>Một người thì xinh đẹp rạng rỡ lại tươi sống, cả người giống như phát sáng lên, vốn dĩ được lớn lên trong tình yêu thương nên em rất tự nhiên mà nhận lấy hảo ý của người khác, được người khác khen thì sẽ cười một cái rồi lại chân thành cảm tạ, còn khen ngược lại người ta nữa chứ. Cảm giác em từ đầu đến cuối vẫn luôn được đắm mình dưới ánh mặt trời, chính mình cũng toả ra nhiệt lượng để sưởi ấm cho mọi người xung quanh. Em học giỏi lắm, thể dục thể thao cũng không thua ai, còn biết võ nữa nha; em còn biết đánh đàn nè, hát cũng hay nữa, và, em cực kỳ, cực kỳ, cực kỳ xinh đẹp - là một em bé hỗn huyết đó. <br><br>Người còn lại thì soái, không rõ là soái như nào nhma ai gặp cũng sẽ khen soái :)))) <br>Từ đầu tới cuối tâm đều trường trật thụ :))))))) <br>Đối xử với em rất tốt, rất dụng tâm, thật sự là nâng ở trong lòng bàn tay, cẩn thận nâng niu mà che chở, muốn đưa tất cả mọi thứ tốt đẹp trên thế giới này cho bé con của hắn. Với em thụ lúc nào cũng dịu dàng, nói chuyện sẽ tự động hạ tông giọng xuống, chuyện gì cũng sẽ hỏi em trước, tôn trọng ý nguyện của em, chưa từng hung em một lần nào. Cách yêu của thụ thật sự quá hợp ý tôy luôn ấy, +1 favourite ✨✨<br><br>Ngoài 2 nvc của chúng ta ra thì bộ này còn có nhiều nvp hay ho khác nữa. Ai cũng đều có điểm đặc biệt của mình, rất thích đám bạn của công (ban đầu là của thụ :vv), tình bạn rất thuần khiết, không có bốc mùi gay một chút nào, đọc cười vl, đúng kiểu tình bạn hồi c3, ngu ngok ngây thơ. Mấy nv nữ trong truyện cũng được xây dựng rất đặc biệt, tôy thấy họ ngầu cực kỳ; mẹ của công một thân một mình nuôi lớn 2 đứa con, còn tự mình thành lập công ty, tự mình đi lên đỉnh cao của một ngành nghề; em gái công học mấy môn KHTN rất giỏi, luôn nằm trong top 5 toàn khối, tính cách hào sảng thân thiện, rất mạnh mẽ.<br><br>Tổng kết thì bộ này là chủ thụ, góc nhìn của thụ, nên bao nhiêu cái simp của thụ đều lộ ra hết, đọc thấy rõ cực kỳ. Với một người đọc truyện sc thì nhiều nhma toàn chủ công như toy thì bộ này thú zị mới mẻ lắm. Khá niche...
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/609e556454b808676cf5349e?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Vai ác tự mình tu dưỡng</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/vai-ac-tu-minh-tu-duong-YJ5U_DzLciKOsMrU" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/609e556454b808676cf5349e?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Vai ác tự mình tu dưỡng</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/vai-ac-tu-minh-tu-duong-YJ5U_DzLciKOsMrU" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div <span class="meta-label">Người review:</span> 
-                             <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Ngọt sủng, HE, niên hạ</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        <br>Bà tác này có mỗi bộ "vai ác tự mình tu dưỡng" em còn ngấm ngấm được, xuyên nhanh, toàn bộ thế giới công chết thụ điên hoặc chết theo, có 1 thế giới kiểu tu tiên nên thụ tốn 3000 năm tu luyện để đi theo công tới thế giới khác, thế giới đó công lại bị người ám toán nên lúc nào cũng muốn tự sad :))))) thụ vừa tới là gặp công nhảy sông, xong thụ với thụ ở tg đó cùng thấy công tự sad một lần nữa bằng cách cắt cổ tay, chưa kịp buồn xong thì công rời khỏi thế giới. Ta nói ngược nó đãaaaa. <br><br>Cơ mà cũng có vài chỗ ấy ấy ạ, có thế giới kia công kiểu bị bệnh bạch cầu ấy nên định sẵn là sẽ chếc òi, mà thụ thì k để công đi nên ẻm cũng ráng chống chọi với bệnh, dùng thuốc vừa đắng vừa khổ, lại còn bị bệnh tật hành hạ đệ ở lại với thụ. Nhưng đến cuối vẫn là công sống đc thêm vài chục năm rồi chết, thụ đi theo. <br><br>Nguyên nhân tất cả cho sự xuyên nhanh này của ẻm là vì ở tg thật ẻm bị tai nạn, nặng dữ lắm, thụ tạo ra một cái máy để hấp thu năng lượng từ các tg nhỏ nhỏ để cứu công ó ạ. <br><br>Em khoái nhất là sau tất cả tg thụ phải nhìn thấy công chết như vậy, về tg thật thụ có hết đống ký ức đó xong cũng ngất xỉu các thứ :))))) mlem mlem
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Ngọt sủng, HE, niên hạ</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            <br>Bà tác này có mỗi bộ "vai ác tự mình tu dưỡng" em còn ngấm ngấm được, xuyên nhanh, toàn bộ thế giới công chết thụ điên hoặc chết theo, có 1 thế giới kiểu tu tiên nên thụ tốn 3000 năm tu luyện để đi theo công tới thế giới khác, thế giới đó công lại bị người ám toán nên lúc nào cũng muốn tự sad :))))) thụ vừa tới là gặp công nhảy sông, xong thụ với thụ ở tg đó cùng thấy công tự sad một lần nữa bằng cách cắt cổ tay, chưa kịp buồn xong thì công rời khỏi thế giới. Ta nói ngược nó đãaaaa. <br><br>Cơ mà cũng có vài chỗ ấy ấy ạ, có thế giới kia công kiểu bị bệnh bạch cầu ấy nên định sẵn là sẽ chếc òi, mà thụ thì k để công đi nên ẻm cũng ráng chống chọi với bệnh, dùng thuốc vừa đắng vừa khổ, lại còn bị bệnh tật hành hạ đệ ở lại với thụ. Nhưng đến cuối vẫn là công sống đc thêm vài chục năm rồi chết, thụ đi theo. <br><br>Nguyên nhân tất cả cho sự xuyên nhanh này của ẻm là vì ở tg thật ẻm bị tai nạn, nặng dữ lắm, thụ tạo ra một cái máy để hấp thu năng lượng từ các tg nhỏ nhỏ để cứu công ó ạ. <br><br>Em khoái nhất là sau tất cả tg thụ phải nhìn thấy công chết như vậy, về tg thật thụ có hết đống ký ức đó xong cũng ngất xỉu các thứ :))))) mlem mlem
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Giấu kín</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/giau-kin-ZtbZBGHe7DGtPjl2" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://picsum.photos/536/354" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Giấu kín</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Kinh Cức Tiểu Hoa</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/giau-kin-ZtbZBGHe7DGtPjl2" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div <span class="meta-label">Người review:</span> 
-                             <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Báo lôi hơn là review</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Bạn công nhà mình tên Diệp Tri Ngư, ban đầu thụ hay gọi bạn là Tiểu Ngư. Thụ còn hay nói là "cá kiều quý như vậy, lại khó dưỡng như vậy, phải trân trọng đối đãi". Ờ, xong trân trọng đối đãi cỡ đó đó 🙂. Giờ nhìn lại em vẫn tuk... Công và thụ bị tráo đổi thân phận từ nhỏ á chị, do ba ruột của công tráo, vì là công bị bệnh tim nên ba của công k muốn nuôi, k nuôi nổi nên tráo đổi với con của ông chủ mà ba công đang làm việc. Em gọi gđ giả này của công là A nho, bên gđ A này của công kiểu phải tranh giành quyền lực từ ông nội công (A), mà công lại bị bệnh tim nên bị mn ghét bỏ, thấy công k làm nên trò trống gì (thật ra không nặng, ẻm chỉ cần dùng thuốc đều đặn, k bị quá kích thích về cảm xúc hay vận động quá nặng là được) nhma ba mẹ giả của ẻm cứ cấm đoán rồi kiểm soát ẻm ý, không cho ăn cái này cái kia, k cho nói chuyện kết bạn với ai, không cho ra đường bla blah, đọc mà ngộp. Vậy nên tính ẻm kiểu hướng nội mà k dám mắng dám chửi dám nói gì hết, tội lắm chị T^T <br><br>Nói về thụ, tk này tính cách kiểu ác liệt ấy, thích chọc thích ghẹo công, mà công thì mềm nên cũng k phản kháng nổi (+1 ghét), thụ vì biết sự thật là mình bị đánh tráo nên đến nhà công (thật ra là nhà thụ) ở xem sao, thì gặp công, xong cũng "bé này thặc thú zị" các thứ, cũng giúp ẻm tránh thoát đc sự giam cầm kha khá (thật ra là dạy hư, dạy ẻm nói dối, dạy ẻm trốn nhà đi, dạy ẻm phản nghịch) - đoạn này ẻm thật sự vì thụ mà nhẹ nhàng được chút ít. <br><br>Nhưng, công ở bên ngoài nhặt được một con chó, gđ A chắc chắn k cho công nuôi (vì sợ bệnh tim ẻm tái phát :)), nên ẻm để con chó này bên ngoài nhờ ngkhac chăm sóc rồi lâu lâu đến thăm thui, ai ngờ đâu bị ba giả của ẻm phát hiện, ổng cho người đến giết con chó 🙂 thụ biết nhưng giấu công, lúc công thấy sai sai hỏi lại thụ thì thụ vẫn nói dối để lừa gạt ẻm (sợ ẻm phát bệnh nhma lừa thì vẫn là lừa). Và, ẻm vẫn phát hiện (thông qua miệng ngkhac kể), ẻm phát bệnh tim thật, mang đi cấp cứu (lúc đó thụ đứng bên cạnh đúng vô dụng luôn ý, chỉ kiểu mặt trắng bệch các thứ các thứ thui à 🥲), khi công cấp cứu xong, tỉnh lại, ẻm phát giận với thụ "ngươi chẳng lẽ còn muốn gạt ta cả đời à" thì ba giả của ẻm còn kiểu "ngươi kích động như này là không đúng, mắc gì la thụ" 🙂 lúc này ba giả chưa biết thụ là con ruột mình nha chị. Sau cú sốc này công thu mình lại nhiều, k nc k giao tiếp với ai, bao gồm thụ, ẻm có xu hướng self-harm vì ẻm thấy nỗi đau ở ngoài da thịt có thể làm nỗi đau trong lòng ẻm dịu đi phần nào 😭 thụ lúc này ở cạnh công, không hề phát hiện 🙂 công self-harm rất rất nhiều lần, thụ thấy công rụt tay lại do đau cũng hỏi hỏi rồi kệ luôn 🙂 <br><br>Đỉnh điểm đau thương khiến em drop truyện tới đây. <br><br>Thụ có một thằng bạn thân, thân dữ lắm, ở bên nhau mười mấy năm đồ đó, thằng này vẫn luôn muốn thụ ngả bài với gđ A để trở về thâu tóm tài sản (lúc này thụ quyết định giấu, đợi thi đh xong dắt tay công cao chạy xa bay 🙂 nói dễ ghê), nhma thụ k chịu vì thụ nói thụ thích công, k dám ngả bài vì sợ ẻm lại sốc. Xong tk tró này tới thành phố của công, hẹn công với thụ ra ăn, nhân lúc thụ k ở đó châm chọc mỉa mai ẻm, ẻm vừa về nhà là nó gọi điện ngả bài với công luôn 🙂 đương nhiên, ẻm lại phát bệnh, ọc máu, vào cấp cứu (bsi nói bệnh của ẻm mà nôn ra máu là nguy kịch dữ rồi ý ạ), thụ lúc này thì vẫn vô dụng y như cũ thoai, có làm được gì đâu, nhma ba mẹ giả của công biết thụ là con ruột rồi (thằng tró bạn thân thụ nói), nên hai ông bà này kiểu "giờ muốn cứu công không, muốn pthuat tốn nhiều tiền lắm, m có à, m đ có thì ngoan ngoãn ra nước ngoài du học, cắt đứt liên lạc với công đi rồi t bỏ tiền ra cho". Thụ bị buộc phải gật đầu, đi du học thật. Lúc công tỉnh dậy xong biết thụ đi rồi ẻm buồn vl. <br><br>Nhưng 5 năm sau tml thụ đi du học về xong công vẫn k giận gì nó 🙂 thụ thì kiểu "yêu em nhưng đ dám lại gần em vì sợ em chán ghét bla bla", còn phải nhờ bạn bè gọi công ra gặp mặt thụ mới dám tới 🙂 nó còn mặt dày mày dạn mà tới nc với công như chưa hề có sự chia ly nào (em nhà mình thì biết thụ thích mình, cũng k tránh hay giận gì hết 🥲) <br><br>Xong, tới đó là em chẹo hết nổi, em đọc được 2/3 truyện rồi vẫn phải drop mất
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Báo lôi hơn là review</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Bạn công nhà mình tên Diệp Tri Ngư, ban đầu thụ hay gọi bạn là Tiểu Ngư. Thụ còn hay nói là "cá kiều quý như vậy, lại khó dưỡng như vậy, phải trân trọng đối đãi". Ờ, xong trân trọng đối đãi cỡ đó đó 🙂. Giờ nhìn lại em vẫn tuk... Công và thụ bị tráo đổi thân phận từ nhỏ á chị, do ba ruột của công tráo, vì là công bị bệnh tim nên ba của công k muốn nuôi, k nuôi nổi nên tráo đổi với con của ông chủ mà ba công đang làm việc. Em gọi gđ giả này của công là A nho, bên gđ A này của công kiểu phải tranh giành quyền lực từ ông nội công (A), mà công lại bị bệnh tim nên bị mn ghét bỏ, thấy công k làm nên trò trống gì (thật ra không nặng, ẻm chỉ cần dùng thuốc đều đặn, k bị quá kích thích về cảm xúc hay vận động quá nặng là được) nhma ba mẹ giả của ẻm cứ cấm đoán rồi kiểm soát ẻm ý, không cho ăn cái này cái kia, k cho nói chuyện kết bạn với ai, không cho ra đường bla blah, đọc mà ngộp. Vậy nên tính ẻm kiểu hướng nội mà k dám mắng dám chửi dám nói gì hết, tội lắm chị T^T <br><br>Nói về thụ, tk này tính cách kiểu ác liệt ấy, thích chọc thích ghẹo công, mà công thì mềm nên cũng k phản kháng nổi (+1 ghét), thụ vì biết sự thật là mình bị đánh tráo nên đến nhà công (thật ra là nhà thụ) ở xem sao, thì gặp công, xong cũng "bé này thặc thú zị" các thứ, cũng giúp ẻm tránh thoát đc sự giam cầm kha khá (thật ra là dạy hư, dạy ẻm nói dối, dạy ẻm trốn nhà đi, dạy ẻm phản nghịch) - đoạn này ẻm thật sự vì thụ mà nhẹ nhàng được chút ít. <br><br>Nhưng, công ở bên ngoài nhặt được một con chó, gđ A chắc chắn k cho công nuôi (vì sợ bệnh tim ẻm tái phát :)), nên ẻm để con chó này bên ngoài nhờ ngkhac chăm sóc rồi lâu lâu đến thăm thui, ai ngờ đâu bị ba giả của ẻm phát hiện, ổng cho người đến giết con chó 🙂 thụ biết nhưng giấu công, lúc công thấy sai sai hỏi lại thụ thì thụ vẫn nói dối để lừa gạt ẻm (sợ ẻm phát bệnh nhma lừa thì vẫn là lừa). Và, ẻm vẫn phát hiện (thông qua miệng ngkhac kể), ẻm phát bệnh tim thật, mang đi cấp cứu (lúc đó thụ đứng bên cạnh đúng vô dụng luôn ý, chỉ kiểu mặt trắng bệch các thứ các thứ thui à 🥲), khi công cấp cứu xong, tỉnh lại, ẻm phát giận với thụ "ngươi chẳng lẽ còn muốn gạt ta cả đời à" thì ba giả của ẻm còn kiểu "ngươi kích động như này là không đúng, mắc gì la thụ" 🙂 lúc này ba giả chưa biết thụ là con ruột mình nha chị. Sau cú sốc này công thu mình lại nhiều, k nc k giao tiếp với ai, bao gồm thụ, ẻm có xu hướng self-harm vì ẻm thấy nỗi đau ở ngoài da thịt có thể làm nỗi đau trong lòng ẻm dịu đi phần nào 😭 thụ lúc này ở cạnh công, không hề phát hiện 🙂 công self-harm rất rất nhiều lần, thụ thấy công rụt tay lại do đau cũng hỏi hỏi rồi kệ luôn 🙂 <br><br>Đỉnh điểm đau thương khiến em drop truyện tới đây. <br><br>Thụ có một thằng bạn thân, thân dữ lắm, ở bên nhau mười mấy năm đồ đó, thằng này vẫn luôn muốn thụ ngả bài với gđ A để trở về thâu tóm tài sản (lúc này thụ quyết định giấu, đợi thi đh xong dắt tay công cao chạy xa bay 🙂 nói dễ ghê), nhma thụ k chịu vì thụ nói thụ thích công, k dám ngả bài vì sợ ẻm lại sốc. Xong tk tró này tới thành phố của công, hẹn công với thụ ra ăn, nhân lúc thụ k ở đó châm chọc mỉa mai ẻm, ẻm vừa về nhà là nó gọi điện ngả bài với công luôn 🙂 đương nhiên, ẻm lại phát bệnh, ọc máu, vào cấp cứu (bsi nói bệnh của ẻm mà nôn ra máu là nguy kịch dữ rồi ý ạ), thụ lúc này thì vẫn vô dụng y như cũ thoai, có làm được gì đâu, nhma ba mẹ giả của công biết thụ là con ruột rồi (thằng tró bạn thân thụ nói), nên hai ông bà này kiểu "giờ muốn cứu công không, muốn pthuat tốn nhiều tiền lắm, m có à, m đ có thì ngoan ngoãn ra nước ngoài du học, cắt đứt liên lạc với công đi rồi t bỏ tiền ra cho". Thụ bị buộc phải gật đầu, đi du học thật. Lúc công tỉnh dậy xong biết thụ đi rồi ẻm buồn vl. <br><br>Nhưng 5 năm sau tml thụ đi du học về xong công vẫn k giận gì nó 🙂 thụ thì kiểu "yêu em nhưng đ dám lại gần em vì sợ em chán ghét bla bla", còn phải nhờ bạn bè gọi công ra gặp mặt thụ mới dám tới 🙂 nó còn mặt dày mày dạn mà tới nc với công như chưa hề có sự chia ly nào (em nhà mình thì biết thụ thích mình, cũng k tránh hay giận gì hết 🥲) <br><br>Xong, tới đó là em chẹo hết nổi, em đọc được 2/3 truyện rồi vẫn phải drop mất
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://resourcecp-cdn.gongzicp.com/uploads/20231229/0c76bc8134eef6f31525de4ebb9de71e3a.jpg?x-oss-process=style/original" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Đại lộ Hoàng Hôn</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Phế Phu Nhất Chỉ</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1421160.html" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://resourcecp-cdn.gongzicp.com/uploads/20231229/0c76bc8134eef6f31525de4ebb9de71e3a.jpg?x-oss-process=style/original" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Đại lộ Hoàng Hôn</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Phế Phu Nhất Chỉ</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://www.gongzicp.com/novel-1421160.html" class="book-link" target="_blank">Đọc tại đây</a></div>
-                         <div <span class="meta-label">Người review:</span> 
-                             <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Road-trip văn, thụ sủng công</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Không hổ danh là PPNC, chỉ có tầm 1/3 đầu truyện là em không quá thích thụ thui, về sau thì em khá thoả mãn với bạn này. Ban đầu tác viết thụ cứ có cái suy nghĩ kiểu "hắn và mình mới gặp nhau có mấy ngày, hắn rời đi cũng là dễ hiểu thôi"; "hắn và mình mới quen, chắc hắn không đến đâu" - mặc dù là bạn công nhà mình hẹn thụ đi ăn 🙂 em đọc mà tuk. Mà cái suy nghĩ này còn kéo dài lâu ơi lâu nữa, cứ suy nghĩ kiểu go with the flow zậy á, ban đầu toàn anh nhà kéo thụ đi thôi chứ thụ không có một tí chủ động nào, tuk. Hên là về sau biểu hiện cũng cũng nên em cũng đỡ tuk hơn chút 🙂 <br><br>Quay zìa trọng điểm đi, anh công của chúng ta trong truyện này tuỵt quãi cả chưởng luôn ý, em để ý PPNC xây dựng các nhân vật công trong mọi bộ truyện của tác đều có những tính cách rất riêng của mình. Và anh nhà trong truyện này cũng không ngoại lệ. Anh là sát thủ, hàng thật giá thật, được huấn luyện bài bản đàng hoàng, cũng là người giỏi nhất. Ảnh hoàn thành xuất sắc mọi nhiệm vụ được giao, đến nỗi trở thành con cưng của boss, đến mức khiến con trai của boss phải ghen tị. Anh hay cười, nhưng ý cười thường không đạt đáy mắt, dường như có thể vui vẻ nói chuyện với bất cứ ai, lại dường như cái gì cũng không thèm để ý. Rất giống một cơn gió, khi đến khi đi đều vô hình, nhưng cảm giác mát mẻ của một cơn gió nhẹ thổi qua đều sẽ làm người khác nhớ mãi không quên. Vừa đọc vừa thấy anh giống hồ ly, lại cũng giống động vật họ mèo; anh lười biếng, ưu nhã, thong dong, câu người mà không tự biết (hoặc anh biết và anh cố tình làm thế), làm mọi người điên đảo vì mình (nói chớ anh truynh trắng lắm 😌) - như này thì thụ đương nhiên là không thoát được òi. <br><br>Em thật lòng thích ảnh nhiều nhiều lắm, không phải chỉ vì ảnh là công nên em thích đâu, mà là thật sự nhân vật của ảnh quá hấp dẫn, quá lấp lánh, quá hợp gu em đi. Anh là kiểu nhân vật mà cho dù ném vào bất kỳ một bộ tiểu thuyết nào thì em cũng sẽ đều thích. Sao mà không thích cho được, khi mà anh mạnh mẽ như thế, mạnh nhất cái bộ truyện luôn, mọi tình huống xảy ra anh đều có thể xử lý được, đều không sợ hãi nao núng chút nào. Cái khoảnh khắc mà ảnh mở cánh cửa ngầm ở nhà ảnh ra, đứng trước một đống vũ khí lạnh và nóng được treo trên tường, chính tay lắp ráp một khẩu súng cũng như lựa chọn loại đạn thích hợp, em đã run lên vì phấn khích. Anh nhà ngầu điêngg. <br><br>Đã mạnh ròi mà ảnh còn rất thần bí nữa, là kiểu người ẩn giấu rất nhiều bí mật, như cái kho tàng vậy, đứng đó đợi người tới tìm hiểu. Nhưng cái kho tàng này chỉ cho phép người phù hợp và xứng đáng đến mà thôi, nên khi cuối cùng anh nhà giới thiệu thụ là người mà anh thích trước mộ bà mình, em hiếm hoi mà không thấy khó chịu. Có lẽ vì hành trình của 2 người đã cho em cảm thấy thụ xứng đáng để mở khoá kho tàng ấy và ôm anh nhà về đi ~~<br>
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Road-trip văn, thụ sủng công</div>
-
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Không hổ danh là PPNC, chỉ có tầm 1/3 đầu truyện là em không quá thích thụ thui, về sau thì em khá thoả mãn với bạn này. Ban đầu tác viết thụ cứ có cái suy nghĩ kiểu "hắn và mình mới gặp nhau có mấy ngày, hắn rời đi cũng là dễ hiểu thôi"; "hắn và mình mới quen, chắc hắn không đến đâu" - mặc dù là bạn công nhà mình hẹn thụ đi ăn 🙂 em đọc mà tuk. Mà cái suy nghĩ này còn kéo dài lâu ơi lâu nữa, cứ suy nghĩ kiểu go with the flow zậy á, ban đầu toàn anh nhà kéo thụ đi thôi chứ thụ không có một tí chủ động nào, tuk. Hên là về sau biểu hiện cũng cũng nên em cũng đỡ tuk hơn chút 🙂 <br><br>Quay zìa trọng điểm đi, anh công của chúng ta trong truyện này tuỵt quãi cả chưởng luôn ý, em để ý PPNC xây dựng các nhân vật công trong mọi bộ truyện của tác đều có những tính cách rất riêng của mình. Và anh nhà trong truyện này cũng không ngoại lệ. Anh là sát thủ, hàng thật giá thật, được huấn luyện bài bản đàng hoàng, cũng là người giỏi nhất. Ảnh hoàn thành xuất sắc mọi nhiệm vụ được giao, đến nỗi trở thành con cưng của boss, đến mức khiến con trai của boss phải ghen tị. Anh hay cười, nhưng ý cười thường không đạt đáy mắt, dường như có thể vui vẻ nói chuyện với bất cứ ai, lại dường như cái gì cũng không thèm để ý. Rất giống một cơn gió, khi đến khi đi đều vô hình, nhưng cảm giác mát mẻ của một cơn gió nhẹ thổi qua đều sẽ làm người khác nhớ mãi không quên. Vừa đọc vừa thấy anh giống hồ ly, lại cũng giống động vật họ mèo; anh lười biếng, ưu nhã, thong dong, câu người mà không tự biết (hoặc anh biết và anh cố tình làm thế), làm mọi người điên đảo vì mình (nói chớ anh truynh trắng lắm 😌) - như này thì thụ đương nhiên là không thoát được òi. <br><br>Em thật lòng thích ảnh nhiều nhiều lắm, không phải chỉ vì ảnh là công nên em thích đâu, mà là thật sự nhân vật của ảnh quá hấp dẫn, quá lấp lánh, quá hợp gu em đi. Anh là kiểu nhân vật mà cho dù ném vào bất kỳ một bộ tiểu thuyết nào thì em cũng sẽ đều thích. Sao mà không thích cho được, khi mà anh mạnh mẽ như thế, mạnh nhất cái bộ truyện luôn, mọi tình huống xảy ra anh đều có thể xử lý được, đều không sợ hãi nao núng chút nào. Cái khoảnh khắc mà ảnh mở cánh cửa ngầm ở nhà ảnh ra, đứng trước một đống vũ khí lạnh và nóng được treo trên tường, chính tay lắp ráp một khẩu súng cũng như lựa chọn loại đạn thích hợp, em đã run lên vì phấn khích. Anh nhà ngầu điêngg. <br><br>Đã mạnh ròi mà ảnh còn rất thần bí nữa, là kiểu người ẩn giấu rất nhiều bí mật, như cái kho tàng vậy, đứng đó đợi người tới tìm hiểu. Nhưng cái kho tàng này chỉ cho phép người phù hợp và xứng đáng đến mà thôi, nên khi cuối cùng anh nhà giới thiệu thụ là người mà anh thích trước mộ bà mình, em hiếm hoi mà không thấy khó chịu. Có lẽ vì hành trình của 2 người đã cho em cảm thấy thụ xứng đáng để mở khoá kho tàng ấy và ôm anh nhà về đi ~~<br>
-                        </div>
-                    </details>
+        <article class="post-card wow fadeInUp">
+            <div class="book-cover-wrapper">
+                <img src="https://wikicv.org/photo/67222af054b808059b4db9db?o=1" alt="Bìa truyện" class="book-cover">
+            </div>
+            <div class="book-info">
+                <h2 class="book-title">Như gió 20 năm</h2>
+                
+                <div class="meta-group">
+                    <div class="meta-item"><span class="meta-label">Tác giả:</span> Tạp Liễu Năng Toa</div>
+                    <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/nhu-gio-hai-muoi-nam-ZyIqLfTaECAqr_DX" class="book-link" target="_blank">Đọc tại đây</a></div>
+                    <div class="meta-item"><span class="meta-label">Người review:</span> <span class="reviewer-name">Tinh Vũ</span></div>
                 </div>
-            </article>
 
-            <article class="post-card">
-                <div class="book-cover-wrapper">
-                    <img src="https://wikicv.org/photo/67222af054b808059b4db9db?o=1" alt="Bìa truyện" class="book-cover">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Như gió 20 năm</h2>
-                    
-                    <div class="meta-group">
-                        <div class="meta-item"><span class="meta-label">Tác giả:</span> Tạp Liễu Năng Toa</div>
-                        <div class="meta-item"><span class="meta-label">Địa chỉ truyện:</span> <a href="https://wikicv.org/truyen/nhu-gio-hai-muoi-nam-ZyIqLfTaECAqr_DX" class="book-link" target="_blank">Đọc tại đây</a></div>
-                        <div <span class="meta-label">Người review:</span> 
-                             <span class="reviewer-name">Tinh Vũ</span></div>
+                <div class="note-box"><strong>Ghi chú:</strong> Cường cường - Niên hạ - Đô thị - Ngọt văn - Trưởng thành - Trời giáng</div>
+
+                <details class="review-details">
+                    <summary class="review-summary">Đọc bài review chi tiết</summary>
+                    <div class="review-content">
+                        Gu em nó là như này: thụ bắt buộc phải có ý nghĩa trong cuộc đời của công, ý nghĩa về mặt nào cũng được, tâm lý, tình cảm, thể chất, tiền bạc, danh lợi,... gì cũng được, nhưng buộc phải có ý nghĩa thì em mới thấy thụ xứng đáng. <br><br>Em có thể chấp nhận công rất rất khổ trước khi bạn gặp được thụ, nhưng khi gặp được rồi thì cuộc đời bạn phải tốt dần lên, vì có thụ. Thụ phải nâng bạn lên được, thoát khỏi cái mớ đau khổ bạn vẫn phải chịu bấy lâu nay. Chứ nếu đã gặp thụ rồi, thụ đã xuất hiện rồi mà bạn vẫn phải khổ như thế, thì sự xuất hiện của thụ rốt cuộc có ý nghĩa gì đây? <br><br>Nên với em thì thụ của bộ này "vô nghĩa" như vậy đó chị :))) <br><br>Công thật sự rất khổ ấy chị, bạn chỉ có 2 giấc mơ, một giấc mơ được làm một vị hiệp khách, ngao du chốn giang hồ, tự do tự tại, cho dù thời đại của bạn không phải là thời giang hồ tứ xứ đó, bạn phải mang trên mình trách nhiệm, phải mang trên mình xiềng xích để đáp ứng cho giấc mơ không phải của bạn ấy; giấc mơ còn lại, là "văn tâm" của bạn. Bạn yêu sách, bạn yêu những con chữ trong sách, bạn yêu các vầng thơ, các câu từ xinh đẹp mà bạn vẫn luôn được đọc, bạn có thể sống thiếu bất cứ thứ gì, trừ "văn tâm" của bạn. <br><br>Thế mà một người như này, tình yêu thuần khiết như này, bị gia đình bạn xé nát dẫm đạp dưới chân. Bạn trượt đại học, vì gia đình, bạn quyết tâm muốn vào một trường khác, sao cũng được, chỉ cần để bạn tiếp tục được làm một "văn nhân", nhưng bạn lại tiếp tục bị giam cầm bởi "gia đình" của bạn. Bạn đau đớn đến mức không dám cầm lại sách nữa, không dám tiếp tục đọc những con chữ xinh đẹp kia vì mỗi lần bạn đọc bạn sẽ khóc, nước mắt tuôn đầy mặt, nhoè đi tầm nhìn; bạn nôn thốc nôn tháo, đi không nổi, vấp ngã rồi lại đứng lên, nghiêng ngả lảo đảo mà chạy vào nhà vệ sinh để nôn ra. Đau đớn là thế nhưng bạn vẫn dành thời gian ra để ép buộc mình cầm sách của bạn lên, ép mình tiếp tục đọc, vì đó là giấc mộng, là "văn tâm" của bạn mà. <br><br>Trong lúc này thụ xuất hiện, chỉ lướt qua vậy thôi, là một sự xuất hiện có chăng đã để lại chút dấu tích trong cuộc đời của bạn, nhưng cũng giống như bọt nước, xuất hiện rồi vỡ tan, sau lại biến mất. Sau đó mọi chuyện dần trở nên tồi tệ hơn, bạn hút thuốc, bạn uống rượu, bạn làm đau chính mình. Cánh tay bạn chằng chịt vết thương, vết dao, vết bỏng do tàn thuốc, trong khoảng thời gian này thụ có xuất hiện qua 1 lần, uống rượu với bạn được một lần, và lại biến mất. Lúc gia đình nhốt bạn vào cửa, ngăn không cho bạn rời đi, chiếu đèn vào mắt bạn, tra tấn bạn, em đã mong cầu biết mấy rằng thụ sẽ xuất hiện, sẽ cứu bạn đi, nhưng không. Không một ai ở đó, không một ai nắm lấy bạn. <br><br>Thụ mặc dù đã xuất hiện, nhưng công vẫn phải rời đi, vẫn đang tự làm đau mình, bạn vẫn sống mơ mơ màng màng, tự cho là "tự phí hoài thời gian của bản thân". Thậm chí, có một lần, khi bạn đã đến một nơi khác, bạn đã lựa chọn trầm mình xuống dòng sông băng lạnh buốt. Nếu không có người thấy được bạn, có phải bạn đã triệt để chết đi, ở cái nơi lạnh lẽo khốn cùng đó? Lúc này, thụ ở đâu vậy? <br><br>Sau này vài năm, hình như là 2, bạn lúc này đã bỏ mặc giấc mộng giang hồ kia, cũng bỏ mặc "văn tâm" của bạn. Bạn kiếm được nhiều tiền lắm, những thời gian của bạn chỉ được bạn dùng cho những việc vô bổ chẳng có ý nghĩa gì, vì bạn đã không còn dám cầm sách lên nữa rồi. Lúc này thụ gặp lại công, công giả bộ k nhận ra thụ, thụ còn hỏi lại, "tôi đã làm sai điều gì mà em giả vờ như không quen tôi như này". Thụ nói thụ có tìm, chỉ là tìm không thấy. Đúng rồi, lúc này công đã đi xa lắm, xa quá xa so với chỗ ở khi xưa, không tìm thấy chắc cũng dễ hiểu, nhưng mà em thấy thụ vô lực quá chị à. 2 năm qua trên cánh tay người này đã xuất hiện thêm bao nhiêu vết thương rồi chị 😭 <br><br>Một tình tiết cuối cùng đánh sập sức chịu đựng của em, là thụ với công sau khi yêu nhau (?), thụ có nhờ công vẽ một cái logo cho thụ, và sau đó, bạn nghĩ không thông, bạn dùng dao khắc đúng cái logo đó lên cánh tay của mình, vừa khắc, bạn vừa gọi điện nói chuyện với thụ. Thụ không biết, bạn thì không thèm để tâm, bạn chỉ quấn vết thương lại bằng cái áo sơ mi đơn giản, rồi chạy vào rừng, còn gặp sói nữa, hên quá, sói cũng thương bạn, không nỡ làm bạn đau thêm. Bạn an toàn, thụ đến kiếm bạn về. Rồi sau đó hình như happy ending? Em không nhớ rõ nữa, vì tới đây là mắt em nhoè cả rồi, ký ức của em cũng nhoè theo. <br><br>Công còn k dám kể với thụ về việc bạn từng trầm mình xuống sông, không dám kể thêm nhiều về vết thương trên người mình, vì sợ thụ càng thêm đau lòng. <br><br>Em rất là thích, rất rất là thích, thích cực kỳ cực kỳ thích công của bộ này. Tầm 2 năm trước đọc mà em khóc không thở nổi vì bạn, em thương bạn khủng khiếp. Em đã là dân sc rùi mà còn để em thương bạn như này thì việc em ngứa mắt thụ là chiện đương nhiên, nên cho dù có ai nói gì đi nữa thì bộ này vĩnh viễn là ám ảnh đời em. <br><br>&lt;&lt;note cực kỳ to bự là người rì viu đã đọc truyện từ 2 năm trước, nay có dịp nên mới viết một sớ dài như này. Chi tiết nào nhớ sai hay thiếu, có thể cmt nhẹ nhàng, vì k nhẹ nhàng thì sẽ trốn vào chăn khóc thầm&gt;&gt;
                     </div>
+                </details>
+            </div>
+        </article>
 
-                    <div class="note-box"><strong>Ghi chú:</strong> Cường cường - Niên hạ - Đô thị - Ngọt văn - Trưởng thành - Trời giáng</div>
+    </main>
 
-                    <details class="review-details">
-                        <summary class="review-summary">Đọc bài review chi tiết</summary>
-                        <div class="review-content">
-                            Gu em nó là như này: thụ bắt buộc phải có ý nghĩa trong cuộc đời của công, ý nghĩa về mặt nào cũng được, tâm lý, tình cảm, thể chất, tiền bạc, danh lợi,... gì cũng được, nhưng buộc phải có ý nghĩa thì em mới thấy thụ xứng đáng. <br><br>Em có thể chấp nhận công rất rất khổ trước khi bạn gặp được thụ, nhưng khi gặp được rồi thì cuộc đời bạn phải tốt dần lên, vì có thụ. Thụ phải nâng bạn lên được, thoát khỏi cái mớ đau khổ bạn vẫn phải chịu bấy lâu nay. Chứ nếu đã gặp thụ rồi, thụ đã xuất hiện rồi mà bạn vẫn phải khổ như thế, thì sự xuất hiện của thụ rốt cuộc có ý nghĩa gì đây? <br><br>Nên với em thì thụ của bộ này "vô nghĩa" như vậy đó chị :))) <br><br>Công thật sự rất khổ ấy chị, bạn chỉ có 2 giấc mơ, một giấc mơ được làm một vị hiệp khách, ngao du chốn giang hồ, tự do tự tại, cho dù thời đại của bạn không phải là thời giang hồ tứ xứ đó, bạn phải mang trên mình trách nhiệm, phải mang trên mình xiềng xích để đáp ứng cho giấc mơ không phải của bạn ấy; giấc mơ còn lại, là "văn tâm" của bạn. Bạn yêu sách, bạn yêu những con chữ trong sách, bạn yêu các vầng thơ, các câu từ xinh đẹp mà bạn vẫn luôn được đọc, bạn có thể sống thiếu bất cứ thứ gì, trừ "văn tâm" của bạn. <br><br>Thế mà một người như này, tình yêu thuần khiết như này, bị gia đình bạn xé nát dẫm đạp dưới chân. Bạn trượt đại học, vì gia đình, bạn quyết tâm muốn vào một trường khác, sao cũng được, chỉ cần để bạn tiếp tục được làm một "văn nhân", nhưng bạn lại tiếp tục bị giam cầm bởi "gia đình" của bạn. Bạn đau đớn đến mức không dám cầm lại sách nữa, không dám tiếp tục đọc những con chữ xinh đẹp kia vì mỗi lần bạn đọc bạn sẽ khóc, nước mắt tuôn đầy mặt, nhoè đi tầm nhìn; bạn nôn thốc nôn tháo, đi không nổi, vấp ngã rồi lại đứng lên, nghiêng ngả lảo đảo mà chạy vào nhà vệ sinh để nôn ra. Đau đớn là thế nhưng bạn vẫn dành thời gian ra để ép buộc mình cầm sách của bạn lên, ép mình tiếp tục đọc, vì đó là giấc mộng, là "văn tâm" của bạn mà. <br><br>Trong lúc này thụ xuất hiện, chỉ lướt qua vậy thôi, là một sự xuất hiện có chăng đã để lại chút dấu tích trong cuộc đời của bạn, nhưng cũng giống như bọt nước, xuất hiện rồi vỡ tan, sau lại biến mất. Sau đó mọi chuyện dần trở nên tồi tệ hơn, bạn hút thuốc, bạn uống rượu, bạn làm đau chính mình. Cánh tay bạn chằng chịt vết thương, vết dao, vết bỏng do tàn thuốc, trong khoảng thời gian này thụ có xuất hiện qua 1 lần, uống rượu với bạn được một lần, và lại biến mất. Lúc gia đình nhốt bạn vào cửa, ngăn không cho bạn rời đi, chiếu đèn vào mắt bạn, tra tấn bạn, em đã mong cầu biết mấy rằng thụ sẽ xuất hiện, sẽ cứu bạn đi, nhưng không. Không một ai ở đó, không một ai nắm lấy bạn. <br><br>Thụ mặc dù đã xuất hiện, nhưng công vẫn phải rời đi, vẫn đang tự làm đau mình, bạn vẫn sống mơ mơ màng màng, tự cho là "tự phí hoài thời gian của bản thân". Thậm chí, có một lần, khi bạn đã đến một nơi khác, bạn đã lựa chọn trầm mình xuống dòng sông băng lạnh buốt. Nếu không có người thấy được bạn, có phải bạn đã triệt để chết đi, ở cái nơi lạnh lẽo khốn cùng đó? Lúc này, thụ ở đâu vậy? <br><br>Sau này vài năm, hình như là 2, bạn lúc này đã bỏ mặc giấc mộng giang hồ kia, cũng bỏ mặc "văn tâm" của bạn. Bạn kiếm được nhiều tiền lắm, những thời gian của bạn chỉ được bạn dùng cho những việc vô bổ chẳng có ý nghĩa gì, vì bạn đã không còn dám cầm sách lên nữa rồi. Lúc này thụ gặp lại công, công giả bộ k nhận ra thụ, thụ còn hỏi lại, "tôi đã làm sai điều gì mà em giả vờ như không quen tôi như này". Thụ nói thụ có tìm, chỉ là tìm không thấy. Đúng rồi, lúc này công đã đi xa lắm, xa quá xa so với chỗ ở khi xưa, không tìm thấy chắc cũng dễ hiểu, nhưng mà em thấy thụ vô lực quá chị à. 2 năm qua trên cánh tay người này đã xuất hiện thêm bao nhiêu vết thương rồi chị 😭 <br><br>Một tình tiết cuối cùng đánh sập sức chịu đựng của em, là thụ với công sau khi yêu nhau (?), thụ có nhờ công vẽ một cái logo cho thụ, và sau đó, bạn nghĩ không thông, bạn dùng dao khắc đúng cái logo đó lên cánh tay của mình, vừa khắc, bạn vừa gọi điện nói chuyện với thụ. Thụ không biết, bạn thì không thèm để tâm, bạn chỉ quấn vết thương lại bằng cái áo sơ mi đơn giản, rồi chạy vào rừng, còn gặp sói nữa, hên quá, sói cũng thương bạn, không nỡ làm bạn đau thêm. Bạn an toàn, thụ đến kiếm bạn về. Rồi sau đó hình như happy ending? Em không nhớ rõ nữa, vì tới đây là mắt em nhoè cả rồi, ký ức của em cũng nhoè theo. <br><br>Công còn k dám kể với thụ về việc bạn từng trầm mình xuống sông, không dám kể thêm nhiều về vết thương trên người mình, vì sợ thụ càng thêm đau lòng. <br><br>Em rất là thích, rất rất là thích, thích cực kỳ cực kỳ thích công của bộ này. Tầm 2 năm trước đọc mà em khóc không thở nổi vì bạn, em thương bạn khủng khiếp. Em đã là dân sc rùi mà còn để em thương bạn như này thì việc em ngứa mắt thụ là chiện đương nhiên, nên cho dù có ai nói gì đi nữa thì bộ này vĩnh viễn là ám ảnh đời em. <br><br>&lt;<note cực="" kỳ="" to="" bự="" là="" người="" rì="" viu="" đã="" đọc="" truyện="" từ="" 2="" năm="" trước,="" nay="" có="" dịp="" nên="" mới="" viết="" một="" sớ="" dài="" như="" này.="" chi="" tiết="" nào="" nhớ="" sai="" hay="" thiếu,="" thể="" cmt="" nhẹ="" nhàng,="" vì="" k="" nhàng="" thì="" sẽ="" trốn="" vào="" chăn="" khóc="" thầm="">&gt;
-                        </note></div>
-                    </details>
-                </div>
-            </article>
+    <!-- THANH PHÂN TRANG (TỰ HIỆN KHI CÓ TRÊN 50 TRUYỆN) -->
+    <nav id="cc-pagination" class="cc-pagination" aria-label="Phân trang bài review"></nav>
+</div>
 
-            
+<!-- FOOTER SECTION từ giao diện số 2 -->
+<footer id="footer" class="parallax-section">
+    <div class="container">
+        <div class="row">
+            <div class="wow fadeInUp col-md-6 col-sm-6" data-wow-delay="0.2s">
+                <h4>Chucongconvert</h4>
+                <p>Review System Catalog &bull; Cảm nhận và đánh giá đam mỹ convert thụ sủng công, hỗ sủng thiên công, công khống.</p>
+            </div>
 
-            
+            <div class="wow fadeInUp col-md-6 col-sm-6" data-wow-delay="0.4s">
+                <h4>Liên kết</h4>
+                <p><a href="https://sigende.io.vn" target="_blank" style="color: #777;">Wattpad: chucongconvert</a> &bull; <a href="https://phamnhadoan.github.io" target="_blank" style="color: #777;">PhamNhaDoan_2</a></p>
+            </div>
 
-            
-            
-            </main>
+            <div class="col-md-12 col-sm-12 clearfix">
+                <div class="dash-line"></div>
+            </div>
+
+            <div class="wow fadeInUp col-md-6 col-sm-6" data-wow-delay="0.6s">
+                <p class="copyright-text">Copyright &copy; ChuCongConvert &bull; Review Đam Mỹ Convert</p>
+            </div>
+
+            <div class="wow fadeInUp col-md-6 col-sm-6" data-wow-delay="0.8s">
+                <ul class="social-icon">
+                    <li><a href="https://www.facebook.com/congbaoqt" target="_blank" class="fa fa-facebook"></a></li>
+                </ul>
+            </div>
+        </div>
     </div>
+</footer>
 
+<!-- SCRIPTS từ thư mục js của bà -->
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.parallax.js"></script>
+<script src="js/jquery.magnific-popup.min.js"></script>
+<script src="js/magnific-popup-options.js"></script>
+<script src="js/smoothscroll.js"></script>
+<script src="js/wow.min.js"></script>
+<script src="js/custom.js"></script>
 
+<!-- SCRIPT PHÂN TRANG TỰ ĐỘNG 50 TRUYỆN/TRANG (1, 2, 3, ... , 69) -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const PER_PAGE = 50; // Số truyện tối đa trên 1 trang
+    const listContainer = document.getElementById('reviews-list');
+    const paginationEl = document.getElementById('cc-pagination');
+    if (!listContainer || !paginationEl) return;
 
-</body></html>
+    const cards = Array.from(listContainer.querySelectorAll('.post-card'));
+    const totalItems = cards.length;
+    const totalPages = Math.ceil(totalItems / PER_PAGE);
+    let currentPage = 1;
+
+    // Nếu <= 50 truyện thì ẩn thanh phân trang, hiển thị toàn bộ bình thường
+    if (totalPages <= 1) {
+        paginationEl.style.display = 'none';
+        return;
+    }
+
+    function renderPage(page, shouldScroll) {
+        currentPage = Math.max(1, Math.min(page, totalPages));
+        const start = (currentPage - 1) * PER_PAGE;
+        const end = start + PER_PAGE;
+
+        cards.forEach((card, idx) => {
+            card.style.display = (idx >= start && idx < end) ? '' : 'none';
+        });
+
+        renderPaginationControls();
+
+        if (shouldScroll) {
+            listContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function createBtn(label, page, isActive = false, isDisabled = false) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cc-page-btn' + (isActive ? ' active' : '');
+        btn.textContent = label;
+        btn.disabled = isDisabled;
+        if (!isDisabled && !isActive) {
+            btn.addEventListener('click', () => renderPage(page, true));
+        }
+        return btn;
+    }
+
+    function createDots() {
+        const span = document.createElement('span');
+        span.className = 'cc-page-dots';
+        span.textContent = '...';
+        return span;
+    }
+
+    function renderPaginationControls() {
+        paginationEl.innerHTML = '';
+
+        // Nút Trước
+        paginationEl.appendChild(createBtn('‹', currentPage - 1, false, currentPage === 1));
+
+        // Tạo dãy số trang kiểu: 1, 2, 3, ... , 69
+        const pagesToShow = new Set([1, 2, 3, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+        const sortedPages = Array.from(pagesToShow)
+            .filter(p => p >= 1 && p <= totalPages)
+            .sort((a, b) => a - b);
+
+        let prev = 0;
+        sortedPages.forEach(p => {
+            if (prev && p - prev > 1) {
+                paginationEl.appendChild(createDots());
+            }
+            paginationEl.appendChild(createBtn(p, p, p === currentPage));
+            prev = p;
+        });
+
+        // Nút Sau
+        paginationEl.appendChild(createBtn('›', currentPage + 1, false, currentPage === totalPages));
+    }
+
+    renderPage(1, false);
+});
+</script>
+</body>
+</html>
