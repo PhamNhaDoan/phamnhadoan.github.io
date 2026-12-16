@@ -173,7 +173,34 @@
             color: var(--coral-text);
             font-size: 1.05rem;
         }
+.search-wrapper {
+            margin-bottom: 22px;
+        }
 
+        .search-input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            border: 1.5px solid var(--border-line);
+            background-color: var(--card-bg);
+            color: var(--warm-brown);
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            outline: none;
+            box-shadow: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .search-input:focus {
+            border-color: var(--coral-border);
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -525,7 +552,9 @@
         <div class="total-stories-bar" id="total-stories-bar">
             Tổng cộng <span id="total-story-count">0</span> truyện
         </div>
-
+<div class="search-wrapper">
+            <input type="text" id="story-search-input" class="search-input" placeholder="search...">
+        </div>
         <div id="story-list">
 
         <article class="story-card">
@@ -1490,51 +1519,67 @@ một câu nói giới thiệu tóm tắt: ** kiều thê công X sủng thê th
 
         // --- TỰ ĐỘNG ĐẾM TRUYỆN & PHÂN TRANG (100 TRUYỆN / TRANG) ---
         document.addEventListener('DOMContentLoaded', function() {
-            const ITEMS_PER_PAGE = 100; // Giới hạn 100 truyện mỗi trang
+           const ITEMS_PER_PAGE = 100;
             const storyList = document.getElementById('story-list');
             const countDisplay = document.getElementById('total-story-count');
             const paginationContainer = document.getElementById('pagination');
             const topAnchor = document.getElementById('total-stories-bar');
+            const searchInput = document.getElementById('story-search-input');
 
             if (!storyList) return;
 
-            // Lấy toàn bộ thẻ truyện theo thứ tự từ trên xuống (truyện mới nhất nằm đầu)
             const allCards = Array.from(storyList.querySelectorAll('.story-card'));
-            const totalStories = allCards.length;
+            let filteredCards = allCards.slice();
+            let currentPage = 1;
 
-            // Cập nhật con số tổng cộng truyện
-            if (countDisplay) {
-                countDisplay.textContent = totalStories;
+            function normalizeText(str) {
+                return (str || '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/đ/g, 'd');
             }
 
-            const totalPages = Math.ceil(totalStories / ITEMS_PER_PAGE);
-            let currentPage = 1;
+            // Lưu sẵn nội dung tên truyện, tác giả, giới thiệu của từng thẻ để tìm siêu nhanh
+            const cardData = allCards.map(card => {
+                const name = card.querySelector('.story-name')?.textContent || '';
+                const author = card.querySelector('.story-author')?.textContent || '';
+                const note = card.querySelector('.story-note')?.textContent || '';
+                const raw = (name + ' ' + author + ' ' + note).toLowerCase();
+                const normalized = normalizeText(raw);
+                return { card, raw, normalized };
+            });
 
             function renderPage(page, shouldScroll = false) {
                 currentPage = page;
+                const totalFiltered = filteredCards.length;
+                const totalPages = Math.ceil(totalFiltered / ITEMS_PER_PAGE);
                 const startIndex = (page - 1) * ITEMS_PER_PAGE;
                 const endIndex = startIndex + ITEMS_PER_PAGE;
 
-                allCards.forEach((card, index) => {
-                    if (index >= startIndex && index < endIndex) {
-                        card.style.display = ''; // Giữ nguyên kiểu hiển thị gốc (grid / block trên mobile)
-                    } else {
-                        card.style.display = 'none';
-                    }
+                if (countDisplay) {
+                    countDisplay.textContent = totalFiltered;
+                }
+
+                allCards.forEach(card => {
+                    card.style.display = 'none';
                 });
 
-                renderPaginationButtons();
+                filteredCards.slice(startIndex, endIndex).forEach(card => {
+                    card.style.display = '';
+                });
+
+                renderPaginationButtons(totalPages);
 
                 if (shouldScroll && topAnchor) {
                     topAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
 
-            function renderPaginationButtons() {
+            function renderPaginationButtons(totalPages) {
                 if (!paginationContainer) return;
                 paginationContainer.innerHTML = '';
 
-                // Chỉ hiển thị thanh phân trang khi có từ 2 trang trở lên (tức > 100 truyện)
                 if (totalPages <= 1) return;
 
                 for (let i = 1; i <= totalPages; i++) {
@@ -1551,7 +1596,22 @@ một câu nói giới thiệu tóm tắt: ** kiều thê công X sủng thê th
                 }
             }
 
-            // Khởi chạy trang 1 ngay khi load
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const keywordRaw = this.value.trim().toLowerCase();
+                    const keywordNorm = normalizeText(keywordRaw);
+
+                    if (!keywordRaw) {
+                        filteredCards = allCards.slice();
+                    } else {
+                        filteredCards = cardData
+                            .filter(item => item.raw.includes(keywordRaw) || item.normalized.includes(keywordNorm))
+                            .map(item => item.card);
+                    }
+                    renderPage(1, false);
+                });
+            }
+
             renderPage(1, false);
         });
     </script>
