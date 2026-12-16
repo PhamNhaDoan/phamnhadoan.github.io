@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống Kê Bình Luận & Lượt Xem - Chucongconvert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #fdf8f4;
+            --card-bg: #ffffff;
+            --warm-brown: #6b5b52;
+            --text-light: #8c7a70;
+            --border-line: #f4ece4;
+
+            --coral-text: #e06d53;
+            --coral-bg: #fff1ed;
+            --coral-border: #ffd8cd;
+
+            --blue-text: #3b82a6;
+            --blue-bg: #f0f8ff;
+            --blue-border: #d4ebf8;
+
+            --amber-text: #b5832a;
+            --amber-bg: #fffdf0;
+            --amber-border: #ffe8b5;
+
+            --green-text: #2f7d57;
+            --green-bg: #edfaf3;
+            --green-border: #bfead3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: 'Manrope', sans-serif;
+            color: var(--warm-brown);
+            min-height: 100vh;
+            padding: 30px 15px 60px;
+            background-image: radial-gradient(#ecc7b7 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+
+        .wrapper {
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        /* HEADER CARD */
+        .hero-card {
+            background-color: #fffdf9;
+            background-image:
+                linear-gradient(0deg, rgba(255, 230, 195, 0.45) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 230, 195, 0.45) 1px, transparent 1px);
+            background-size: 16px 16px;
+            border-radius: 26px;
+            padding: 28px 24px;
+            border: 2px solid #ffe8d6;
+            text-align: center;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .badge-cute {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffe5d9;
+            color: var(--coral-text);
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .hero-card h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--warm-brown);
+            margin-bottom: 6px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cute {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 18px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 2px solid var(--coral-border);
+            background: var(--coral-bg);
+            color: var(--coral-text);
+            box-shadow: 2px 2px 0px var(--coral-border);
+        }
+
+        .btn-cute:hover {
+            background: var(--coral-text);
+            color: #fff;
+            border-color: var(--coral-text);
+        }
+
+        .btn-cute.blue {
+            background: var(--blue-bg);
+            color: var(--blue-text);
+            border-color: var(--blue-border);
+            box-shadow: 2px 2px 0px var(--blue-border);
+        }
+
+        .btn-cute.blue:hover {
+            background: var(--blue-text);
+            color: #fff;
+            border-color: var(--blue-text);
+        }
+
+        .btn-cute.green {
+            background: var(--green-bg);
+            color: var(--green-text);
+            border-color: var(--green-border);
+            box-shadow: 2px 2px 0px var(--green-border);
+        }
+
+        .btn-cute.green:hover {
+            background: var(--green-text);
+            color: #fff;
+            border-color: var(--green-text);
+        }
+
+        /* TRẠNG THÁI KẾT NỐI 3 HOST */
+        .hosts-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 760px) {
+            .hosts-bar { grid-template-columns: 1fr; }
+        }
+
+        .host-pill {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-line);
+            border-radius: 18px;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .host-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .host-name {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--warm-brown);
+        }
+
+        .host-status {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .host-status.ok { color: var(--green-text); }
+        .host-status.err { color: var(--coral-text); }
+
+        .btn-unlock {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border: 1.5px solid var(--amber-border);
+            background: var(--amber-bg);
+            color: var(--amber-text);
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .btn-unlock:hover {
+            background: #ffd97d;
+            color: #5c430e;
+        }
+
+        /* 4 Ô TỔNG QUAN */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 820px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 460px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 18px;
+            border: 1.5px solid var(--border-line);
+            outline: 2px dotted #f0e2d8;
+            outline-offset: -7px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--coral-text);
+            line-height: 1.2;
+        }
+
+        .stat-value.blue { color: var(--blue-text); }
+        .stat-value.amber { color: var(--amber-text); font-size: 1.05rem; line-height: 1.35; }
+        .stat-value.green { color: var(--green-text); }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* BANNER CÀI BỘ ĐẾM VIEW LẦN ĐẦU */
+        .tracker-alert {
+            display: none;
+            background: var(--amber-bg);
+            border: 2px dashed #f0c975;
+            border-radius: 18px;
+            padding: 15px 20px;
+            margin-bottom: 22px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tracker-alert-text {
+            font-size: 0.88rem;
+            color: #705116;
+            font-weight: 600;
+            line-height: 1.45;
+            flex: 1;
+        }
+
+        /* TABS CHUYỂN ĐỔI */
+        .tabs-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 18px;
+            border: 1.5px solid var(--border-line);
+            background: var(--card-bg);
+            color: var(--warm-brown);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--coral-text);
+            color: #fff;
+            border-color: var(--coral-text);
+            box-shadow: 3px 3px 0px var(--coral-border);
+        }
+
+        .badge-new-count {
+            background: #ff3b30;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        .tab-btn.active .badge-new-count {
+            background: #fff;
+            color: var(--coral-text);
+        }
+
+        /* BỘ LỌC TÌM KIẾM */
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .search-input, .select-filter {
+            padding: 11px 16px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border-line);
+            background: var(--card-bg);
+            color: var(--warm-brown);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .search-input { flex: 1; min-width: 220px; }
+        .search-input:focus, .select-filter:focus { border-color: var(--coral-border); }
+
+        /* KHỐI NỘI DUNG CHÍNH */
+        .panel-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px;
+            border: 1.5px solid var(--border-line);
+            box-shadow: 0 6px 20px rgba(107, 91, 82, 0.04);
+        }
+
+        /* DANH SÁCH BÌNH LUẬN MỚI */
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comment-item {
+            background: #fffdf9;
+            border: 1.5px solid var(--border-line);
+            border-radius: 18px;
+            padding: 16px 18px;
+            transition: border-color 0.2s;
+            position: relative;
+        }
+
+        .comment-item.unread {
+            background: #fff7f4;
+            border-color: #ffb8a3;
+            box-shadow: 3px 3px 0px #ffe5dc;
+        }
+
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .story-chap-tags {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .tag-story {
+            background: var(--coral-bg);
+            color: var(--coral-text);
+            border: 1px solid var(--coral-border);
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 4px 11px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        .tag-story:hover {
+            background: var(--coral-text);
+            color: #fff;
+        }
+
+        .tag-chapter {
+            background: var(--blue-bg);
+            color: var(--blue-text);
+            border: 1px solid var(--blue-border);
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .tag-host {
+            background: #f5efe9;
+            color: var(--text-light);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 10px;
+        }
+
+        .tag-new-pill {
+            background: #ff3b30;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .comment-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .comment-author-line {
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: var(--warm-brown);
+        }
+
+        .comment-author-name {
+            color: #d76a03;
+            font-weight: 800;
+        }
+
+        .reply-badge {
+            font-size: 0.76rem;
+            color: var(--blue-text);
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .comment-body {
+            font-size: 0.95rem;
+            color: #3d332e;
+            line-height: 1.55;
+            background: #ffffff;
+            border-left: 3px solid var(--coral-border);
+            padding: 9px 13px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .comment-footer {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .go-chapter-link {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--blue-text);
+            text-decoration: none;
+        }
+
+        .go-chapter-link:hover { text-decoration: underline; }
+
+        /* BẢNG XẾP HẠNG LƯỢT VIEW */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.views-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        table.views-table th {
+            text-align: left;
+            padding: 12px 12px;
+            border-bottom: 2px solid var(--border-line);
+            color: var(--text-light);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        table.views-table td {
+            padding: 13px 12px;
+            border-bottom: 1px dashed var(--border-line);
+            vertical-align: middle;
+        }
+
+        table.views-table tr:hover td {
+            background: #fffaf6;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.82rem;
+            background: #f4ece4;
+            color: var(--warm-brown);
+        }
+
+        .rank-1 { background: #ffd700; color: #6b4e00; box-shadow: 0 2px 6px rgba(255, 215, 0, 0.45); }
+        .rank-2 { background: #e2e8f0; color: #334155; }
+        .rank-3 { background: #f6ad7b; color: #5c2808; }
+
+        .story-link-table {
+            font-weight: 800;
+            color: var(--warm-brown);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .story-link-table:hover { color: var(--coral-text); }
+
+        .view-pill {
+            display: inline-block;
+            background: var(--coral-bg);
+            color: var(--coral-text);
+            border: 1px solid var(--coral-border);
+            font-weight: 800;
+            padding: 3px 11px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+        }
+
+        .cmt-pill {
+            display: inline-block;
+            background: var(--blue-bg);
+            color: var(--blue-text);
+            border: 1px solid var(--blue-border);
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- HEADER -->
+    <header class="hero-card">
+        <span class="badge-cute">📊 Trung Tâm Thống Kê 3 Host ♥</span>
+        <h1>Thông Báo Bình Luận & Thống Kê Lượt Xem</h1>
+        <p class="hero-subtitle">Tự động gom dữ liệu MySQL trực tiếp từ InfinityFree (gt.tc) • Byethost • Sigende (Ihostfull)</p>
+
+        <div class="top-actions">
+            <button type="button" class="btn-cute" onclick="loadAllHosts()">🔄 Làm mới dữ liệu</button>
+            <button type="button" class="btn-cute green" onclick="markAllCommentsRead()">✓ Đánh dấu đã đọc hết comment</button>
+            <a href="https://phamnhadoan.github.io/read/" class="btn-cute blue">🏠 Về trang đọc truyện</a>
+        </div>
+    </header>
+
+    <!-- TRẠNG THÁI 3 HOST -->
+    <section class="hosts-bar" id="hostsStatusBar"></section>
+
+    <!-- BANNER TỰ ĐỘNG GẮN BỘ ĐẾM VIEW VÀO TRUYỆN -->
+    <div class="tracker-alert" id="trackerAlert">
+        <div class="tracker-alert-text" id="trackerAlertText"></div>
+        <button type="button" class="btn-cute" onclick="installViewTrackerAll()">⚡ Tự động gắn bộ đếm view cho tất cả truyện</button>
+    </div>
+
+    <!-- 4 Ô TỔNG QUAN -->
+    <section class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-label">🔔 Bình luận mới (chưa xem)</div>
+            <div class="stat-value" id="statNewComments">0</div>
+            <div class="stat-sub" id="statTotalCommentsSub">Tổng cộng: 0 bình luận</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">👁️ Tổng lượt xem (3 Host)</div>
+            <div class="stat-value blue" id="statTotalViews">0</div>
+            <div class="stat-sub" id="statTotalStoriesSub">Trên tổng số 0 truyện</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">🏆 Truyện nhiều view nhất</div>
+            <div class="stat-value amber" id="statTopViewStory">Đang tải...</div>
+            <div class="stat-sub" id="statTopViewCount">—</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">💬 Truyện sôi nổi nhất</div>
+            <div class="stat-value amber" id="statTopCommentStory">Đang tải...</div>
+            <div class="stat-sub" id="statTopCommentCount">—</div>
+        </div>
+    </section>
+
+    <!-- THANH CHỌN TAB -->
+    <div class="tabs-bar">
+        <button type="button" class="tab-btn active" id="tabBtnComments" onclick="switchTab('comments')">
+            💬 Thông báo Bình luận mới nhất
+            <span class="badge-new-count hidden" id="tabBadgeNew">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnViews" onclick="switchTab('views')">
+            📈 Bảng xếp hạng Lượt xem từng truyện
+        </button>
+    </div>
+
+    <!-- THANH LỌC & TÌM KIẾM -->
+    <div class="filter-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo tên truyện, tên chương, người bình luận, nội dung..." oninput="renderCurrentTab()">
+        <select id="hostFilter" class="select-filter" onchange="renderCurrentTab()">
+            <option value="ALL">Tất cả 3 Host</option>
+            <option value="Host InfinityFree (gt.tc)">Host 1: InfinityFree (gt.tc)</option>
+            <option value="Host Byethost">Host 2: Byethost</option>
+            <option value="Host Sigende (Ihostfull)">Host 3: Sigende (Ihostfull)</option>
+        </select>
+        <select id="sortViewsSelect" class="select-filter hidden" onchange="renderCurrentTab()">
+            <option value="views_desc">Sắp xếp: View cao → thấp</option>
+            <option value="comments_desc">Sắp xếp: Nhiều bình luận nhất</option>
+            <option value="title_asc">Sắp xếp: Tên truyện A → Z</option>
+        </select>
+    </div>
+
+    <!-- PANEL 1: BÌNH LUẬN MỚI NHẤT -->
+    <main class="panel-card" id="panelComments">
+        <div id="commentsContainer" class="comment-list">
+            <div class="empty-state">Đang kết nối tới MySQL của 3 host...</div>
+        </div>
+    </main>
+
+    <!-- PANEL 2: THỐNG KÊ VIEW -->
+    <main class="panel-card hidden" id="panelViews">
+        <div class="table-responsive">
+            <table class="views-table">
+                <thead>
+                    <tr>
+                        <th style="width:55px;">Hạng</th>
+                        <th>Tên truyện</th>
+                        <th style="width:130px;">Lượt xem</th>
+                        <th style="width:120px;">Bình luận</th>
+                        <th style="width:190px;">Host lưu trữ</th>
+                    </tr>
+                </thead>
+                <tbody id="viewsTableBody">
+                    <tr><td colspan="5" class="empty-state">Đang tải bảng xếp hạng...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script>
+    /**
+     * CẤU HÌNH 3 HOST ĐẶT FILE thongke_api.php
+     * (Nếu sau này bạn đổi tên miền mới cho host nào thì chỉ cần sửa đúng dòng apiUrl ở đây)
+     */
+    const HOSTS = [
+        {
+            key: 'infinity',
+            label: 'Host InfinityFree (gt.tc)',
+            shortName: 'InfinityFree (gt.tc)',
+            apiUrl: 'https://chucongconvert.gt.tc/read/thongke_api.php'
+        },
+        {
+            key: 'byethost',
+            label: 'Host Byethost',
+            shortName: 'Byethost',
+            apiUrl: 'https://chucongconvert.byethost10.com/read/thongke_api.php'
+        },
+        {
+            key: 'ihostfull',
+            label: 'Host Sigende (Ihostfull)',
+            shortName: 'Sigende (Ihostfull)',
+            apiUrl: 'https://sigende.io.vn/read/thongke_api.php'
+        }
+    ];
+
+    const STORAGE_LAST_SEEN_KEY = 'chucong_thongke_last_seen_v1';
+
+    let hostStates = {};
+    let allComments = [];
+    let allStories = [];
+    let titleMapFromIndex = {}; // Map URL/slug từ trang chủ GitHub read/index.html sang Tên truyện chuẩn
+    let activeTab = 'comments';
+
+    // 1. Đọc danh sách truyện trên trang chủ phamnhadoan.github.io/read/index.html để lấy tên tiếng Việt đẹp nhất
+    async function preloadStoryTitlesFromGitHubIndex() {
+        try {
+            const res = await fetch('index.html?t=' + Date.now());
+            if (!res.ok) return;
+            const html = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            doc.querySelectorAll('.story-card').forEach(card => {
+                const nameEl = card.querySelector('.story-name');
+                const linkEl = card.querySelector('a.read-now-btn');
+                if (nameEl && linkEl) {
+                    const title = nameEl.textContent.trim();
+                    const href = linkEl.getAttribute('href') || '';
+                    const m = href.match(/\/([^\/?#]+)\.html/i);
+                    if (m && title) {
+                        titleMapFromIndex[m[1].toLowerCase()] = title;
+                    }
+                }
+            });
+        } catch (e) {
+            // Không sao nếu chạy offline ở máy
+        }
+    }
+
+    // 2. Hàm gọi JSONP (vượt lỗi CORS giữa GitHub Pages và 3 Host)
+    function fetchHostJsonp(hostCfg, extraParams = '', timeoutMs = 12000) {
+        return new Promise((resolve, reject) => {
+            const cbName = '__thongke_cb_' + hostCfg.key + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+            const script = document.createElement('script');
+            let finished = false;
+
+            const timer = setTimeout(() => {
+                if (finished) return;
+                finished = true;
+                cleanup();
+                reject(new Error('Bị tường lửa anti-bot của host chặn hoặc chưa upload thongke_api.php'));
+            }, timeoutMs);
+
+            function cleanup() {
+                clearTimeout(timer);
+                try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            window[cbName] = function(data) {
+                if (finished) return;
+                finished = true;
+                cleanup();
+                resolve(data);
+            };
+
+            script.onerror = function() {
+                if (finished) return;
+                finished = true;
+                cleanup();
+                reject(new Error('Chưa kết nối được (cần bấm Mở khóa Host hoặc kiểm tra file thongke_api.php)'));
+            };
+
+            const sep = hostCfg.apiUrl.includes('?') ? '&' : '?';
+            script.src = hostCfg.apiUrl + sep + 'callback=' + cbName + (extraParams ? '&' + extraParams : '') + '&_t=' + Date.now();
+            document.body.appendChild(script);
+        });
+    }
+
+    // Nhận tín hiệu từ cửa sổ popup sau khi vượt tường lửa aes.js của InfinityFree/Byethost
+    window.addEventListener('message', function(ev) {
+        if (ev.data && ev.data.type === 'HOST_AUTH_OK') {
+            loadAllHosts();
+        }
+    });
+
+    function unlockHostPopup(apiUrl) {
+        const w = 460, h = 320;
+        const left = (window.screen.width - w) / 2;
+        const top = (window.screen.height - h) / 2;
+        const win = window.open(apiUrl + '?popup=1&t=' + Date.now(), '_blank', `width=${w},height=${h},left=${left},top=${top}`);
+        // Phòng trường hợp trình duyệt chặn postMessage chéo tab, tự tải lại sau 3.5 giây
+        const checkTimer = setInterval(() => {
+            if (!win || win.closed) {
+                clearInterval(checkTimer);
+                loadAllHosts();
+            }
+        }, 800);
+    }
+
+    // 3. Tải dữ liệu đồng thời từ cả 3 host
+    async function loadAllHosts() {
+        HOSTS.forEach(h => {
+            hostStates[h.key] = { status: 'loading', message: 'Đang tải MySQL...', data: null };
+        });
+        renderHostsStatusBar();
+
+        await preloadStoryTitlesFromGitHubIndex();
+
+        await Promise.all(HOSTS.map(async (h) => {
+            try {
+                const res = await fetchHostJsonp(h, 'limit=150');
+                if (res && res.success) {
+                    hostStates[h.key] = {
+                        status: 'ok',
+                        message: `Đã kết nối (${res.total_stories} truyện • ${res.total_comments} cmt)`,
+                        data: res
+                    };
+                } else {
+                    hostStates[h.key] = {
+                        status: 'err',
+                        message: (res && res.error) ? res.error : 'Lỗi dữ liệu trả về',
+                        data: null
+                    };
+                }
+            } catch (err) {
+                hostStates[h.key] = {
+                    status: 'err',
+                    message: 'Tường lửa Host chặn cookie (Bấm nút bên cạnh 1 lần)',
+                    data: null
+                };
+            }
+        }));
+
+        mergeAndComputeStats();
+        renderHostsStatusBar();
+        renderCurrentTab();
+    }
+
+    function renderHostsStatusBar() {
+        const bar = document.getElementById('hostsStatusBar');
+        bar.innerHTML = HOSTS.map(h => {
+            const st = hostStates[h.key] || { status: 'loading', message: 'Đang chờ...' };
+            const cls = st.status === 'ok' ? 'ok' : (st.status === 'err' ? 'err' : '');
+            const icon = st.status === 'ok' ? '🟢' : (st.status === 'err' ? '🟠' : '⏳');
+            const unlockBtn = st.status === 'err'
+                ? `<button type="button" class="btn-unlock" onclick="unlockHostPopup('${h.apiUrl}')" title="Bấm 1 lần để trình duyệt nhận cookie chống bot của VistaPanel">🔓 Mở kết nối</button>`
+                : '';
+            return `
+                <div class="host-pill">
+                    <div class="host-info">
+                        <div class="host-name">${icon} ${escapeHtml(h.shortName)}</div>
+                        <div class="host-status ${cls}">${escapeHtml(st.message)}</div>
+                    </div>
+                    ${unlockBtn}
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 4. Gộp dữ liệu 3 Host & đối chiếu trạng thái Bình luận mới (chưa đọc)
+    function getLastSeenMap() {
+        try {
+            return JSON.parse(localStorage.getItem(STORAGE_LAST_SEEN_KEY) || '{}');
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function isCommentUnread(cmt) {
+        const seenMap = getLastSeenMap();
+        const hostMaxId = seenMap[cmt.host];
+        // Lần đầu tiên mở trang: đánh dấu tối đa 10 comment gần nhất là MỚI để dễ nhìn, hoặc nếu đã lưu mốc ID thì cứ ID > hostMaxId là MỚI!
+        if (hostMaxId === undefined) {
+            return false; // Sẽ xử lý khởi tạo mốc ở dưới
+        }
+        return cmt.id > hostMaxId;
+    }
+
+    function mergeAndComputeStats() {
+        allComments = [];
+        allStories = [];
+        let totalCommentsCount = 0;
+        let totalViewsCount = 0;
+        let untrackedTotal = 0;
+
+        HOSTS.forEach(h => {
+            const st = hostStates[h.key];
+            if (!st || st.status !== 'ok' || !st.data) return;
+            const d = st.data;
+
+            totalCommentsCount += Number(d.total_comments || 0);
+            totalViewsCount += Number(d.total_views || 0);
+            untrackedTotal += Number(d.untracked_stories || 0);
+
+            (d.comments || []).forEach(c => {
+                const slugLower = (c.story_slug || '').toLowerCase();
+                const niceTitle = titleMapFromIndex[slugLower] || c.story_title || c.story_slug || 'Không rõ tên truyện';
+                allComments.push({
+                    ...c,
+                    story_title: niceTitle,
+                    host: h.label
+                });
+            });
+
+            (d.stories || []).forEach(s => {
+                const slugLower = (s.story_slug || '').toLowerCase();
+                const niceTitle = titleMapFromIndex[slugLower] || s.story_title || s.story_slug;
+                allStories.push({
+                    ...s,
+                    story_title: niceTitle,
+                    host: h.label
+                });
+            });
+        });
+
+        // Sắp xếp bình luận mới nhất lên đầu (ưu tiên timestamp, nếu bằng nhau hoặc =0 thì xếp theo ID giảm dần)
+        allComments.sort((a, b) => {
+            if (b.timestamp && a.timestamp && b.timestamp !== a.timestamp) {
+                return b.timestamp - a.timestamp;
+            }
+            return (b.id || 0) - (a.id || 0);
+        });
+
+        // Nếu người dùng mở trang lần đầu tiên chưa có mốc seenMap, lưu mốc sao cho các comment từ lần sau sẽ báo đỏ,
+        // đồng thời tạm giữ 5 comment mới nhất hiện tại làm "MỚI" để bạn thấy ngay hiệu ứng thông báo.
+        const seenMap = getLastSeenMap();
+        let hasSavedBefore = Object.keys(seenMap).length > 0;
+        if (!hasSavedBefore && allComments.length > 0) {
+            const initMap = {};
+            HOSTS.forEach(h => {
+                const hostCmts = allComments.filter(c => c.host === h.label).sort((a, b) => b.id - a.id);
+                if (hostCmts.length > 3) {
+                    initMap[h.label] = hostCmts[3].id;
+                } else {
+                    initMap[h.label] = 0;
+                }
+            });
+            localStorage.setItem(STORAGE_LAST_SEEN_KEY, JSON.stringify(initMap));
+        }
+
+        // Đếm số bình luận chưa đọc
+        let unreadCount = 0;
+        allComments.forEach(c => {
+            c._unread = isCommentUnread(c);
+            if (c._unread) unreadCount++;
+        });
+
+        // Cập nhật tiêu đề tab trình duyệt nếu có comment mới
+        document.title = unreadCount > 0
+            ? `(${unreadCount} mới) Thống Kê Bình Luận & View`
+            : 'Thống Kê Bình Luận & Lượt Xem - Chucongconvert';
+
+        // Hiển thị banner nhắc cài bộ đếm view tự động nếu còn truyện chưa gắn tracker
+        const alertBox = document.getElementById('trackerAlert');
+        const alertText = document.getElementById('trackerAlertText');
+        if (untrackedTotal > 0) {
+            alertBox.style.display = 'flex';
+            alertText.innerHTML = `💡 Phát hiện còn <b>${untrackedTotal} file truyện</b> trên các host chưa gắn mã đếm lượt xem MySQL. Bấm nút bên cạnh <b>1 lần duy nhất</b> để tự động chèn bộ đếm view vào toàn bộ truyện cũ & form đăng truyện mới!`;
+        } else {
+            alertBox.style.display = 'none';
+        }
+
+        // Cập nhật 4 thẻ thống kê tổng quan
+        document.getElementById('statNewComments').textContent = unreadCount.toLocaleString('vi-VN');
+        document.getElementById('statTotalCommentsSub').textContent = `Tổng cộng: ${totalCommentsCount.toLocaleString('vi-VN')} bình luận`;
+
+        document.getElementById('statTotalViews').textContent = totalViewsCount.toLocaleString('vi-VN');
+        document.getElementById('statTotalStoriesSub').textContent = `Trên tổng số ${allStories.length.toLocaleString('vi-VN')} truyện`;
+
+        const tabBadge = document.getElementById('tabBadgeNew');
+        if (unreadCount > 0) {
+            tabBadge.textContent = unreadCount;
+            tabBadge.classList.remove('hidden');
+        } else {
+            tabBadge.classList.add('hidden');
+        }
+
+        // Truyện nhiều view nhất
+        const byViews = [...allStories].sort((a, b) => b.views - a.views);
+        if (byViews.length > 0 && byViews[0].views > 0) {
+            document.getElementById('statTopViewStory').textContent = byViews[0].story_title;
+            document.getElementById('statTopViewCount').textContent = `${byViews[0].views.toLocaleString('vi-VN')} lượt xem • ${byViews[0].host}`;
+        } else {
+            document.getElementById('statTopViewStory').textContent = allStories.length ? 'Đang bắt đầu đếm view' : 'Chưa có dữ liệu';
+            document.getElementById('statTopViewCount').textContent = 'Lượt xem mới sẽ tự động cộng dồn';
+        }
+
+        // Truyện nhiều comment nhất
+        const byCmts = [...allStories].sort((a, b) => b.comments - a.comments);
+        if (byCmts.length > 0 && byCmts[0].comments > 0) {
+            document.getElementById('statTopCommentStory').textContent = byCmts[0].story_title;
+            document.getElementById('statTopCommentCount').textContent = `${byCmts[0].comments.toLocaleString('vi-VN')} bình luận • ${byCmts[0].host}`;
+        } else {
+            document.getElementById('statTopCommentStory').textContent = 'Chưa có bình luận';
+            document.getElementById('statTopCommentCount').textContent = '—';
+        }
+    }
+
+    function markAllCommentsRead() {
+        const newMap = getLastSeenMap();
+        HOSTS.forEach(h => {
+            const hostCmts = allComments.filter(c => c.host === h.label);
+            const maxId = hostCmts.reduce((mx, item) => Math.max(mx, item.id || 0), newMap[h.label] || 0);
+            newMap[h.label] = maxId;
+        });
+        localStorage.setItem(STORAGE_LAST_SEEN_KEY, JSON.stringify(newMap));
+        mergeAndComputeStats();
+        renderCurrentTab();
+    }
+
+    async function installViewTrackerAll() {
+        const btn = event.currentTarget;
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang gắn bộ đếm view trên 3 host...';
+
+        let summary = [];
+        for (const h of HOSTS) {
+            if (!hostStates[h.key] || hostStates[h.key].status !== 'ok') continue;
+            try {
+                const r = await fetchHostJsonp(h, 'action=install_tracker');
+                if (r && r.success) {
+                    summary.push(`${h.shortName}: Đã gắn mới ${r.patched_stories} truyện (đã có sẵn ${r.already_installed})`);
+                }
+            } catch (e) {
+                summary.push(`${h.shortName}: Lỗi (${e.message})`);
+            }
+        }
+
+        btn.disabled = false;
+        btn.textContent = oldText;
+        alert('Hoàn tất cài đặt bộ đếm lượt xem!\n\n' + summary.join('\n'));
+        loadAllHosts();
+    }
+
+    function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById('tabBtnComments').classList.toggle('active', tab === 'comments');
+        document.getElementById('tabBtnViews').classList.toggle('active', tab === 'views');
+        document.getElementById('panelComments').classList.toggle('hidden', tab !== 'comments');
+        document.getElementById('panelViews').classList.toggle('hidden', tab !== 'views');
+        document.getElementById('sortViewsSelect').classList.toggle('hidden', tab !== 'views');
+        renderCurrentTab();
+    }
+
+    function normalizeVi(str) {
+        return (str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/đ/g, 'd');
+    }
+
+    function renderCurrentTab() {
+        const kw = normalizeVi(document.getElementById('searchInput').value.trim());
+        const hostVal = document.getElementById('hostFilter').value;
+
+        if (activeTab === 'comments') {
+            renderCommentsList(kw, hostVal);
+        } else {
+            renderViewsTable(kw, hostVal);
+        }
+    }
+
+    function renderCommentsList(kw, hostVal) {
+        const container = document.getElementById('commentsContainer');
+        const filtered = allComments.filter(c => {
+            if (hostVal !== 'ALL' && c.host !== hostVal) return false;
+            if (!kw) return true;
+            const hay = normalizeVi(`${c.story_title} ${c.chapter_title} ${c.author} ${c.content} ${c.story_slug}`);
+            return hay.includes(kw);
+        });
+
+        if (filtered.length === 0) {
+            const anyConnected = Object.values(hostStates).some(s => s.status === 'ok');
+            container.innerHTML = `<div class="empty-state">${
+                anyConnected
+                    ? 'Không tìm thấy bình luận nào khớp với bộ lọc.'
+                    : 'Chưa kết nối được host nào. Hãy đảm bảo bạn đã upload file <b>thongke_api.php</b> vào thư mục <b>/read/</b> của 3 host và bấm nút <b>🔓 Mở kết nối</b> ở trên nhé!'
+            }</div>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(c => {
+            const unreadCls = c._unread ? 'unread' : '';
+            const newBadge = c._unread ? '<span class="tag-new-pill">MỚI</span>' : '';
+            const replyTag = c.parent_id && c.parent_id > 0
+                ? `<span class="reply-badge">↳ Trả lời bình luận #${c.parent_id}</span>`
+                : '';
+
+            return `
+                <article class="comment-item ${unreadCls}">
+                    <div class="comment-top">
+                        <div class="story-chap-tags">
+                            ${newBadge}
+                            <a href="${escapeHtml(c.story_url)}" target="_blank" rel="noopener" class="tag-story">📖 ${escapeHtml(c.story_title)}</a>
+                            <span class="tag-chapter">🔖 ${escapeHtml(c.chapter_title || 'Toàn truyện')}</span>
+                            <span class="tag-host">${escapeHtml(c.host)}</span>
+                        </div>
+                        <div class="comment-meta">🕒 ${escapeHtml(c.time || 'Vừa xong')}</div>
+                    </div>
+
+                    <div class="comment-author-line">
+                        👤 <span class="comment-author-name">${escapeHtml(c.author)}</span>
+                        ${replyTag}
+                    </div>
+
+                    <div class="comment-body">${escapeHtml(c.content)}</div>
+
+                    <div class="comment-footer">
+                        <a href="${escapeHtml(c.story_url)}" target="_blank" rel="noopener" class="go-chapter-link">Mở truyện để xem & trả lời →</a>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function renderViewsTable(kw, hostVal) {
+        const tbody = document.getElementById('viewsTableBody');
+        const sortMode = document.getElementById('sortViewsSelect').value;
+
+        let filtered = allStories.filter(s => {
+            if (hostVal !== 'ALL' && s.host !== hostVal) return false;
+            if (!kw) return true;
+            const hay = normalizeVi(`${s.story_title} ${s.story_slug} ${s.host}`);
+            return hay.includes(kw);
+        });
+
+        filtered.sort((a, b) => {
+            if (sortMode === 'comments_desc') {
+                if (b.comments !== a.comments) return b.comments - a.comments;
+                return b.views - a.views;
+            }
+            if (sortMode === 'title_asc') {
+                return (a.story_title || '').localeCompare(b.story_title || '', 'vi');
+            }
+            // Mặc định: views_desc
+            if (b.views !== a.views) return b.views - a.views;
+            return b.comments - a.comments;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Chưa có dữ liệu truyện khớp với tìm kiếm.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = filtered.map((s, idx) => {
+            const rank = idx + 1;
+            const rankCls = rank <= 3 ? `rank-${rank}` : '';
+            return `
+                <tr>
+                    <td><span class="rank-badge ${rankCls}">${rank}</span></td>
+                    <td>
+                        <a href="${escapeHtml(s.story_url)}" target="_blank" rel="noopener" class="story-link-table">${escapeHtml(s.story_title)}</a>
+                    </td>
+                    <td><span class="view-pill">👁️ ${Number(s.views || 0).toLocaleString('vi-VN')}</span></td>
+                    <td><span class="cmt-pill">💬 ${Number(s.comments || 0).toLocaleString('vi-VN')}</span></td>
+                    <td><span class="tag-host">${escapeHtml(s.host)}</span></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadAllHosts);
+</script>
+
+</body>
+</html>
